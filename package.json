@@ -1,0 +1,19 @@
+{
+  "name": "openfeeledger",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Open-source US marketplace fee dataset, profit calculator, and MCP server.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:engine": "node --test packages/fee-engine/src/engine.test.ts",
+    "test:mcp": "node --test packages/mcp-server/src/server.test.ts",
+    "test": "node --test packages/fee-engine/src/engine.test.ts packages/mcp-server/src/server.test.ts",
+    "mcp": "node packages/mcp-server/src/server.ts",
+    "build:web": "pnpm --dir apps/web build",
+    "dev:web": "pnpm --dir apps/web dev"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rydak81/openfeeledger/blob/main/data/schema.json",
+  "title": "OpenFeeLedger Marketplace Fee Dataset",
+  "description": "US marketplace fee schedules with official source URLs, verification dates, and null-safe unknown costs.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "datasetVersion",
+    "generatedAt",
+    "currency",
+    "region",
+    "compliance",
+    "marketplaces"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "datasetVersion": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "region": {
+      "type": "string",
+      "const": "US"
+    },
+    "compliance": {
+      "type": "object",
+      "required": [
+        "nullPolicy",
+        "publication"
+      ],
+      "properties": {
+        "nullPolicy": {
+          "type": "string"
+        },
+        "publication": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "marketplaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "shortName",
+          "rightsStatus",
+          "basis",
+          "sourceUrl",
+          "verifiedAt",
+          "feeName",
+          "accountFeeMonthly",
+          "perOrderFee",
+          "listingFee",
+          "paymentProcessingPct",
+          "paymentProcessingFlat",
+          "categories"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "rightsStatus": {
+            "enum": [
+              "confirmed",
+              "restricted",
+              "unknown"
+            ]
+          },
+          "basis": {
+            "enum": [
+              "synthetic",
+              "official_published",
+              "user_supplied"
+            ]
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verifiedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "feeName": {
+            "type": "string"
+          },
+          "feeBaseIncludesShipping": {
+            "type": "boolean"
+          },
+          "accountFeeMonthly": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "accountFeeNote": {
+            "type": "string"
+          },
+          "perOrderFee": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "smallOrderFee": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "upTo": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            }
+          },
+          "listingFee": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "paymentProcessingPct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "paymentProcessingFlat": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "paymentProcessingNote": {
+            "type": "string"
+          },
+          "fulfillmentProgram": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fulfillmentFeeDefault": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fulfillmentFeeState": {
+            "enum": [
+              "unavailable",
+              "success"
+            ]
+          },
+          "fulfillmentFeeNote": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

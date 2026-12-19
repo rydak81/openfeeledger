@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "synthetic-only",
+  "disclaimer": "Invented synthetic fixture for tests. Not a real marketplace schedule.",
+  "observations": [
+    {
+      "schemaVersion": "1.0.0",
+      "platform": "Demo Workshop",
+      "entityId": "demo:desk-organizer",
+      "metric": "unit_cost",
+      "value": 4.25,
+      "unit": "USD/unit",
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "basis": "synthetic",
+      "sourceId": "demo:manufacturing",
+      "sourceState": "success",
+      "rightsStatus": "confirmed"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "platform": "Demo Channel",
+      "entityId": "demo:desk-organizer",
+      "metric": "listed_price",
+      "value": 14,
+      "unit": "USD/unit",
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "basis": "synthetic",
+      "sourceId": "demo:commerce",
+      "sourceState": "success",
+      "rightsStatus": "confirmed"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "platform": "Demo Channel",
+      "entityId": "demo:desk-organizer",
+      "metric": "monthly_demand",
+      "value": null,
+      "unit": "units/month",
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "basis": "synthetic",
+      "sourceId": "demo:commerce",
+      "sourceState": "unavailable",
+      "rightsStatus": "confirmed"
+    }
+  ],
+  "syntheticRateCards": [
+    {
+      "slug": "demo-channel-a",
+      "name": "Demo Marketplace A (Synthetic)",
+      "shortName": "Demo A",
+      "rightsStatus": "confirmed",
+      "basis": "synthetic",
+      "sourceUrl": "https://example.com/synthetic-demo-a",
+      "verifiedAt": "2026-12-01",
+      "feeName": "Synthetic referral fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 0,
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": null,
+      "paymentProcessingPct": null,
+      "paymentProcessingFlat": null,
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "categories": [
+        {
+          "slug": "general",
+          "label": "General (Synthetic)",
+          "comparableKey": "general",
+          "referralPct": 12,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        }
+      ]
+    }
+  ]
+}

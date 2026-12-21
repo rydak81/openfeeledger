@@ -87,7 +87,7 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   await page.getByLabel("Open navigation").click();
   await page.getByRole("link", { name: /Amazon 2027/ }).click();
   const demo = page.getByRole("button", { name: "Try sample catalog" });
-  await expect(demo).toHaveCSS("color", "rgb(18, 44, 44)");
+  await expect(demo).toHaveCSS("color", "rgb(16, 29, 56)");
   await demo.click();
   await expect(page.getByText("DESK-01")).toBeVisible();
   for (const width of [320, 390, 820, 1165]) {
@@ -100,4 +100,67 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await expect(page.locator("h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   }
+});
+test("Chart and table share live assumptions, the metric selector and unknown costs", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const rows = page.locator("button.channelRow");
+  await rows.first().locator(".orderBar").hover();
+  await expect(rows.first().locator(".orderAmounts")).toContainText("$13.75");
+  await page.getByRole("button", { name: "Chart view" }).click();
+  await expect(page.locator(".chartMode .valueBar")).toHaveCount(6);
+  await expect(rows.first()).toContainText("$24.78");
+  await page.getByLabel("Sort channels").selectOption("margin");
+  await expect(rows.first()).toContainText("61.97%");
+  await page.getByLabel("Ad spend").fill("40");
+  await expect(page.locator(".valueBar .negative")).toHaveCount(6);
+  await page.getByLabel("Ad spend").fill("");
+  await expect(page.locator(".valueBar b")).toHaveCount(0);
+  await page.getByLabel("Sort channels").selectOption("fees");
+  await expect(rows.first()).toContainText("$1.46");
+  await page.getByRole("button", { name: "Table view" }).click();
+  await expect(page.getByLabel("Ad spend")).toHaveValue("");
+  await expect(page.getByLabel("Sort channels")).toHaveValue("fees");
+  const launcher = page.getByRole("button", { name: "Open Commerce Intelligence" });
+  await launcher.click();
+  await expect(page.getByRole("link", { name: /MarketplaceBeta Marketplace research/ })).toHaveAttribute(
+    "href",
+    "https://marketplacebeta.com/intelligence",
+  );
+  await page.keyboard.press("Escape");
+  await expect(launcher).toBeFocused();
+  await expect(launcher).toHaveAttribute("aria-expanded", "false");
+});
+
+test("Compact widths keep chart controls, catalog totals and long identifiers on screen", async ({
+  page,
+}) => {
+  const fits = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByLabel("Item price").fill("1000000");
+  for (const width of [320, 390, 800, 820, 1001, 1165, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await fits();
+    await page.getByRole("button", { name: "Chart view" }).click();
+    await fits();
+    await page.getByRole("button", { name: "Table view" }).click();
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/amazon-2027", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Try sample catalog" }).click();
+  await expect(page.locator(".impactStats")).toBeInViewport();
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  const sample = await download(page, "Download sample CSV");
+  const longSku = "SKU-" + "A".repeat(110);
+  await page
+    .getByLabel("Upload SKU file")
+    .setInputFiles({
+      name: "catalog.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(sample.replace("DESK-01", longSku)),
+    });
+  await expect(page.getByText(longSku)).toBeVisible();
+  await fits();
+  await page.getByText(longSku).click();
+  await fits();
 });

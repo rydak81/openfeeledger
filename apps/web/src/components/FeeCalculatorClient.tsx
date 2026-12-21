@@ -6,13 +6,23 @@ import {
   SlidersHorizontal,
   ChevronDown,
   ArrowUpRight,
-  ArrowRight,
+  Trophy,
+  CirclePercent,
+  ArrowLeftRight,
+  LayoutList,
+  ChartBar,
+  Settings2,
+  Boxes,
+  Lightbulb,
+  ArrowUpDown,
+  CircleHelp,
+  ChevronRight,
   Download,
   Info,
   Calculator,
   ChartNoAxesCombined,
   ShieldCheck,
-  Check,
+  CalendarDays,
   Code2,
 } from "lucide-react";
 import Papa from "papaparse";
@@ -20,6 +30,7 @@ import { DATASET, compareMarketplaces, type ComparisonInput, type FeeBreakdown }
 import { targetPrice } from "@shared/fee-engine/engine";
 import { comparisonQuery, channels } from "@shared/fee-engine/inputs";
 import { downloadCsv, usd, pct } from "@/lib/format";
+import { Contours, Gauge, Distribution } from "./Metrics";
 import ChannelMark from "./ChannelMark";
 
 const categories = {
@@ -127,18 +138,118 @@ function Money({
     </label>
   );
 }
-function Split({ r }: { r: FeeBreakdown }) {
-  const fees = Math.min(100, (r.knownMarketplaceFees / r.grossRevenue) * 100);
-  const expenses = Math.min(
-    100 - fees,
-    (((r.cogs ?? 0) + (r.fulfillmentCost ?? 0) + (r.adSpend ?? 0)) / r.grossRevenue) * 100,
-  );
+function Help({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="split" aria-hidden="true">
-      <i style={{ width: fees + "%" }} />
-      <i style={{ width: expenses + "%" }} />
-      {r.netProfit !== null && r.netProfit > 0 && <i style={{ flex: 1 }} />}
+    <span className="help" tabIndex={0} role="note" aria-label={label}>
+      <CircleHelp size={14} />
+      <span>{children}</span>
+    </span>
+  );
+}
+
+function Overview({
+  best,
+  fees,
+  spread,
+}: {
+  best: FeeBreakdown | undefined;
+  fees: number[];
+  spread: number | null;
+}) {
+  const margin = best?.netMarginPct ?? null;
+  return (
+    <div className="stats overview" aria-live="polite">
+      <div className="metric feature">
+        <Contours />
+        <div className="metricTitle">
+          <Trophy />
+          Highest contribution
+        </div>
+        <strong className={best && best.netProfit! < 0 ? "loss" : ""}>
+          {best ? usd(best.netProfit) : "Unknown"}
+        </strong>
+        <small>
+          {best ? (
+            <>
+              <ChannelMark id={best.marketplace} />
+              {best.shortName} <span>·</span> per order
+            </>
+          ) : (
+            "Enter all costs"
+          )}
+        </small>
+      </div>
+      <div className="metric">
+        <div className="metricTitle">
+          <CirclePercent />
+          Contribution margin
+        </div>
+        <strong
+          className={margin !== null && margin < 0 ? "loss" : best && best.grossRevenue >= 1000 ? "long" : ""}
+        >
+          {pct(margin)}
+        </strong>
+        <small>{best ? best.shortName + " · " + usd(best.grossRevenue) + " sale" : "Missing costs"}</small>
+        {margin !== null && margin >= 0 && <Gauge value={margin} />}
+      </div>
+      <div className="metric">
+        <div className="metricTitle">
+          <ArrowLeftRight />
+          Fee spread{" "}
+          <Help label="Fee spread definition">
+            Highest fee total minus the lowest, before product, ad and fulfillment costs.
+          </Help>
+        </div>
+        <strong className={usd(spread).length > 7 ? "long" : ""}>{usd(spread)}</strong>
+        <small>
+          {spread !== null ? usd(Math.min(...fees)) + " to " + usd(Math.max(...fees)) : "Missing fees"}
+        </small>
+        {spread !== null && <Distribution fees={fees} />}
+      </div>
     </div>
+  );
+}
+function Bar({ value, low, high }: { value: number | null; low: number; high: number }) {
+  const scale = high - low || 1;
+  return (
+    <span className="valueBar" aria-hidden="true">
+      {low < 0 && <i style={{ left: (100 * -low) / scale + "%" }} />}
+      {value !== null && (
+        <b
+          className={value < 0 ? "negative" : ""}
+          style={{
+            left: (100 * (Math.min(0, value) - low)) / scale + "%",
+            width: (100 * Math.abs(value)) / scale + "%",
+          }}
+        />
+      )}
+    </span>
+  );
+}
+function Split({ r }: { r: FeeBreakdown }) {
+  const complete = r.cogs !== null && r.fulfillmentCost !== null && r.adSpend !== null;
+  const knownCosts = (r.cogs ?? 0) + (r.fulfillmentCost ?? 0) + (r.adSpend ?? 0);
+  const fees = Math.min(100, (r.knownMarketplaceFees / r.grossRevenue) * 100);
+  const expenses = Math.min(100 - fees, (knownCosts / r.grossRevenue) * 100);
+  return (
+    <span className="orderBar">
+      <span className="split" aria-hidden="true">
+        {fees > 0 && <i className="feeSlice" style={{ width: fees + "%" }} />}
+        {expenses > 0 && <i className="costSlice" style={{ width: expenses + "%" }} />}
+        {r.netProfit !== null && r.netProfit > 0 && <i className="profitSlice" style={{ flex: 1 }} />}
+      </span>
+      <span className="orderAmounts">
+        <span>
+          Fees <b>{usd(r.totalMarketplaceFees)}</b>
+        </span>
+        <span>
+          Costs <b>{usd(complete ? knownCosts : null)}</b>
+        </span>
+        <span>
+          Contribution <b>{usd(r.netProfit)}</b>
+        </span>
+      </span>
+    </span>
   );
 }
 function Breakdown({
@@ -203,7 +314,7 @@ function Breakdown({
         <div>
           <div className="between">
             <h3>{r.shortName} costs</h3>
-            <button className="linkBtn" onClick={clear}>
+            <button className="linkBtn" disabled={!overrides[r.marketplace]} onClick={clear}>
               Use shared
             </button>
           </div>
@@ -263,6 +374,7 @@ export default function FeeCalculatorClient() {
   const [form, set] = useState(defaults());
   const [overrides, setOverrides] = useState<Overrides>({});
   const [expanded, expand] = useState("");
+  const [display, setDisplay] = useState<"table" | "chart">("table");
   const [sort, setSort] = useState("profit");
   const parsed = argumentsFor(form, overrides);
   const request = parsed.success ? parsed.data : null;
@@ -275,12 +387,21 @@ export default function FeeCalculatorClient() {
   const store = ranked.find((r) => r.marketplace === "shopify");
   const marketplaceBest = ranked.find((r) => r.marketplace !== "shopify");
   if (sort === "profit") results.sort((a, b) => (b.netProfit ?? -Infinity) - (a.netProfit ?? -Infinity));
+  if (sort === "margin")
+    results.sort((a, b) => (b.netMarginPct ?? -Infinity) - (a.netMarginPct ?? -Infinity));
+  const chart = display === "chart";
+  const measure = sort === "fees" ? "totalMarketplaceFees" : sort === "margin" ? "netMarginPct" : "netProfit";
+  const domain = results.map((r) => r[measure] ?? 0);
+  const low = Math.min(0, ...domain),
+    high = Math.max(0, ...domain);
+  const chartLabel = sort === "fees" ? "Fees" : sort === "margin" ? "Margin" : "Contribution";
   const setField = (key: string) => (value: string) => set({ ...form, [key]: value });
   function reset(i = 0) {
     set(defaults(presets[i]));
     setOverrides({});
     expand("");
     setSort("profit");
+    setDisplay("table");
   }
   function exportComparison() {
     const records = results.map((r) => ({
@@ -304,11 +425,22 @@ export default function FeeCalculatorClient() {
       <div className="pageTitle">
         <div>
           <h1>Marketplace fee calculator</h1>
-          <p>Compare fees and estimated contribution across six US selling channels.</p>
+          <p>Compare estimated fees and contribution margins across six US sales channels.</p>
         </div>
-        <Link href="/amazon-2027" className="btn primary">
-          <ChartNoAxesCombined size={17} /> Analyze Amazon SKUs <ArrowRight size={16} />
-        </Link>
+        <div className="inlineControls pageActions">
+          <button
+            className="btn"
+            disabled={!results.length}
+            onClick={exportComparison}
+            aria-label="Export comparison CSV"
+          >
+            <Download size={16} />
+            Export CSV
+          </button>
+          <Link href="/amazon-2027" className="btn primary">
+            <ChartNoAxesCombined size={17} /> Analyze Amazon SKUs
+          </Link>
+        </div>{" "}
       </div>
       <div className="calcGrid">
         <aside className="panel sidebar">
@@ -352,7 +484,13 @@ export default function FeeCalculatorClient() {
             </label>
             <a className="mobileResult" href="#comparison">
               <span>
-                Estimated contribution
+                <small>
+                  {best
+                    ? "Estimated contribution"
+                    : request && !incompletePromo
+                      ? "Enter all costs to see contribution"
+                      : "Check your inputs"}
+                </small>
                 {ranked.slice(0, 2).map((r) => (
                   <span key={r.shortName} className={r.netProfit! < 0 ? "block loss" : "block"}>
                     {r.shortName} · {usd(r.netProfit)}
@@ -363,8 +501,13 @@ export default function FeeCalculatorClient() {
             </a>
             <div className="divider"></div>
             <div>
-              <h3>Per-order costs</h3>
-              <p className="hint">Leave a cost blank if unknown. Use 0 for none.</p>
+              <h3>
+                <Boxes size={17} />
+                Per-order costs{" "}
+                <Help label="Missing costs">
+                  Leave a cost blank if unknown. Enter 0 only if the cost is zero.
+                </Help>
+              </h3>
             </div>
             <div className="pair">
               <Money label="Product cost" value={form.cogs} onChange={setField("cogs")} />
@@ -378,7 +521,7 @@ export default function FeeCalculatorClient() {
             </div>
             <details className="settings">
               <summary>
-                Channel settings <ChevronDown size={16} />
+                <Settings2 size={17} /> Channel settings <ChevronDown size={16} />
               </summary>
               <div className="formFields">
                 <label>
@@ -461,10 +604,10 @@ export default function FeeCalculatorClient() {
               </div>
             </details>
             <label>
-              Try an example
+              Sample orders
               <select value="" onChange={(e) => reset(Number(e.target.value))}>
                 <option value="" disabled>
-                  Choose a sample order
+                  Load an example…
                 </option>
                 {presets.map((p, i) => (
                   <option key={p.label} value={i}>
@@ -476,23 +619,37 @@ export default function FeeCalculatorClient() {
           </div>
         </aside>
         <section id="comparison" className="min-w-0">
+          {!!results.length && <Overview best={best} fees={fees} spread={spread} />}
           <div className="panel comparison">
             <div className="between tableTop">
               <h2>Channel comparison</h2>
               <div className="inlineControls">
-                <select aria-label="Sort channels" value={sort} onChange={(e) => setSort(e.target.value)}>
-                  <option value="profit">Highest contribution</option>
-                  <option value="fees">Lowest fees</option>
-                </select>
-                <button
-                  className="btn small"
-                  disabled={!results.length}
-                  onClick={exportComparison}
-                  aria-label="Export comparison CSV"
-                >
-                  <Download size={16} />
-                  <span>Export</span>
-                </button>
+                <div className="viewToggle" role="group" aria-label="Comparison view">
+                  <button
+                    aria-label="Table view"
+                    title="Table view"
+                    aria-pressed={!chart}
+                    onClick={() => setDisplay("table")}
+                  >
+                    <LayoutList size={17} />
+                  </button>
+                  <button
+                    aria-label="Chart view"
+                    title="Chart view"
+                    aria-pressed={chart}
+                    onClick={() => setDisplay("chart")}
+                  >
+                    <ChartBar size={17} />
+                  </button>
+                </div>
+                <label className="sort">
+                  <ArrowUpDown size={15} />
+                  <select aria-label="Sort channels" value={sort} onChange={(e) => setSort(e.target.value)}>
+                    <option value="profit">Highest contribution</option>
+                    <option value="fees">Lowest fees</option>
+                    <option value="margin">Highest margin</option>
+                  </select>
+                </label>
               </div>
             </div>
             {!parsed.success && (
@@ -517,122 +674,130 @@ export default function FeeCalculatorClient() {
             )}
             {!!results.length && (
               <>
-                <div className="stats" aria-live="polite">
-                  <div>
-                    <span>{best ? "Top contribution" : "Contribution"}</span>
-                    <strong className={!best ? "unknown" : best.netProfit! < 0 ? "loss" : ""}>
-                      {best ? usd(best.netProfit) : "Unknown"}
-                    </strong>
-                    <small>{best?.shortName ?? "Costs missing"}</small>
-                  </div>
-                  <div>
-                    <span>Margin</span>
-                    <strong>{pct(best?.netMarginPct ?? null)}</strong>
-                    <small>{best ? "on " + usd(best.grossRevenue) : "Incomplete"}</small>
-                  </div>
-                  <div>
-                    <span>Fee spread</span>
-                    <strong>{usd(spread)}</strong>
-                    <small>High to low</small>
-                  </div>
-                </div>
-                <div className="legend">
-                  <span>Fees</span>
-                  <span>Costs</span>
-                  <span>Contribution</span>
-                </div>
-                <div className="channelRow columnLabels">
-                  <span>Channel</span>
-                  <span>Order split</span>
-                  <span>Fees</span>
-                  <span>Contribution</span>
-                  <span>Margin</span>
-                  <span />
-                </div>
-                {results.map((r) => (
-                  <div className="channel" key={r.marketplace}>
-                    <button
-                      className="channelRow"
-                      aria-expanded={expanded === r.marketplace}
-                      onClick={() => expand(expanded === r.marketplace ? "" : r.marketplace)}
-                    >
-                      <span className="channelName">
-                        <ChannelMark id={r.marketplace} />
-                        <span>
-                          {r.shortName}
-                          {r.marketplace === "shopify" && <small>Direct store</small>}
-                          {r.approximateCategory && <small>Approx. category</small>}
-                          {overrides[r.marketplace] && <small>Custom costs</small>}
-                        </span>
-                      </span>
-                      <Split r={r} />
-                      <span>{usd(r.totalMarketplaceFees)}</span>
-                      <strong
-                        className={r.netProfit === null ? "unknown" : r.netProfit < 0 ? "loss" : "gain"}
-                      >
-                        {usd(r.netProfit)}
-                      </strong>
-                      <span>{pct(r.netMarginPct)}</span>
-                      <ChevronDown size={16} />
-                    </button>
-                    {expanded === r.marketplace && request && (
-                      <Breakdown
-                        r={r}
-                        request={request}
-                        overrides={overrides}
-                        clear={() =>
-                          setOverrides(
-                            Object.fromEntries(
-                              Object.entries(overrides).filter(([k]) => k !== r.marketplace),
-                            ),
-                          )
-                        }
-                        change={(field, v) =>
-                          setOverrides({
-                            ...overrides,
-                            [r.marketplace]: { ...overrides[r.marketplace], [field]: v },
-                          })
-                        }
-                      />
+                <div className={chart ? "chartMode" : "tableMode"}>
+                  <div className="channelRow columnLabels">
+                    <span>Channel</span>
+                    {chart ? (
+                      <>
+                        <span>{chartLabel}</span>
+                        <span>{sort === "margin" ? "%" : "USD"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Order split</span>
+                        <span>Fees</span>
+                        <span>Contribution</span>
+                        <span>Margin</span>
+                      </>
                     )}
+                    <span />
                   </div>
-                ))}
-                {store && marketplaceBest && (
-                  <div className="note">
-                    <Info />
-                    <div>
-                      Shopify contributes {usd(Math.abs(store.netProfit! - marketplaceBest.netProfit!))}{" "}
-                      {store.netProfit! >= marketplaceBest.netProfit! ? "more" : "less"} per order than{" "}
-                      {marketplaceBest.shortName} after entered costs.{" "}
-                      {request?.shopifyMonthlyOrders
-                        ? "Includes the monthly plan allocation."
-                        : "Add monthly orders to allocate the plan."}{" "}
-                      Check acquisition costs before choosing a channel.
+                  {results.map((r) => (
+                    <div className="channel" key={r.marketplace}>
+                      <button
+                        className="channelRow"
+                        aria-expanded={expanded === r.marketplace}
+                        onClick={() => expand(expanded === r.marketplace ? "" : r.marketplace)}
+                      >
+                        <span className="channelName">
+                          <ChannelMark id={r.marketplace} />
+                          <span>
+                            {r.shortName}
+                            {r.marketplace === "shopify" && <small>Direct store</small>}
+                            {r.approximateCategory && <small>Approx. category</small>}
+                            {overrides[r.marketplace] && <small>Custom costs</small>}
+                          </span>
+                        </span>
+                        {chart ? (
+                          <>
+                            <Bar value={r[measure]} low={low} high={high} />
+                            <strong className={(r[measure] ?? 0) < 0 ? "loss" : ""}>
+                              {sort === "margin" ? pct(r.netMarginPct) : usd(r[measure])}
+                            </strong>
+                          </>
+                        ) : (
+                          <>
+                            <Split r={r} />
+                            <span>{usd(r.totalMarketplaceFees)}</span>
+                            <strong
+                              className={r.netProfit === null ? "unknown" : r.netProfit < 0 ? "loss" : "gain"}
+                            >
+                              {usd(r.netProfit)}
+                              <small className="mobileMargin">{pct(r.netMarginPct)}</small>
+                            </strong>
+                            <span className={r.netMarginPct !== null && r.netMarginPct < 0 ? "loss" : ""}>
+                              {pct(r.netMarginPct)}
+                            </span>
+                          </>
+                        )}
+                        <ChevronDown size={16} />
+                      </button>
+                      {expanded === r.marketplace && request && (
+                        <Breakdown
+                          r={r}
+                          request={request}
+                          overrides={overrides}
+                          clear={() =>
+                            setOverrides(
+                              Object.fromEntries(
+                                Object.entries(overrides).filter(([k]) => k !== r.marketplace),
+                              ),
+                            )
+                          }
+                          change={(field, v) =>
+                            setOverrides({
+                              ...overrides,
+                              [r.marketplace]: { ...overrides[r.marketplace], [field]: v },
+                            })
+                          }
+                        />
+                      )}
                     </div>
-                  </div>
-                )}
-                <div className="note">
-                  <Info />
-                  <div>
-                    Open a channel to edit its costs or find a target price.{" "}
-                    {best && ranked.length < 6 ? "Ranking includes only complete estimates. " : ""}Estimates
-                    exclude unentered overhead and subscriptions unless allocated.{" "}
-                    <Link href="/sources">See assumptions</Link>
-                  </div>
+                  ))}
+                </div>
+                <div className="tableFoot">
+                  {!chart && (
+                    <div className="legend">
+                      <span>Fees</span>
+                      <span>Costs</span>
+                      <span>Contribution</span>
+                    </div>
+                  )}
+                  <p>Open a row to adjust costs or set a target margin.</p>
                 </div>
               </>
             )}
           </div>
-          <Link href="/amazon-2027" className="promo">
-            <span className="promoIcon">
-              <ChartNoAxesCombined size={23} />
-            </span>
-            <span>
-              <strong>What will the 2027 FBA changes cost you?</strong>
-              <small>Check an entire SKU catalog against your margin targets.</small>
-            </span>
-            <ArrowUpRight size={20} />
-          </Link>
+          {store && marketplaceBest && (
+            <div className="insight">
+              <span>
+                <Lightbulb size={19} />
+              </span>
+              <div>
+                <strong>
+                  Shopify{" "}
+                  {store.netProfit === marketplaceBest.netProfit
+                    ? "ties"
+                    : store.netProfit! > marketplaceBest.netProfit!
+                      ? "leads"
+                      : "trails"}{" "}
+                  {marketplaceBest.shortName}
+                  {store.netProfit !== marketplaceBest.netProfit &&
+                    " by " + usd(Math.abs(store.netProfit! - marketplaceBest.netProfit!))}{" "}
+                  per order.
+                </strong>{" "}
+                {request?.shopifyMonthlyOrders
+                  ? "Includes " + usd(store.planPerOrder) + " per order for the Shopify plan."
+                  : "Enter monthly volume in Channel settings to include Shopify’s subscription."}
+              </div>
+            </div>
+          )}
+          {best && ranked.length < 6 && (
+            <p className="note">
+              <Info />
+              Only channels with complete costs are ranked by contribution.
+            </p>
+          )}
         </section>
       </div>
       <div className="assurances">
@@ -644,10 +809,11 @@ export default function FeeCalculatorClient() {
           <Calculator />
           USD per order
         </span>
-        <span>
-          <Check />
-          Fee snapshot {DATASET.datasetVersion}
-        </span>
+        <Link href="/sources">
+          <CalendarDays />
+          Fee data · {DATASET.datasetVersion}
+          <ChevronRight size={14} />
+        </Link>
       </div>
     </>
   );

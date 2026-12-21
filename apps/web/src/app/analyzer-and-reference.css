@@ -1,0 +1,453 @@
+/* Catalog import and report */
+.uploadGrid,
+.sourceList,
+.developerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.uploadGrid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.uploadPanel,
+.method,
+.sourceList article,
+.developerGrid article {
+  padding: clamp(22px, 2vw, 30px);
+}
+.uploadPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dropzone {
+  border: 1.5px dashed #9cb9f5;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbfdff, #f2f6ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 30px 14px;
+  flex: 1;
+  min-height: 288px;
+}
+.dropzone.over {
+  border-color: var(--blue);
+  background: #e5efff;
+}
+.dropzone.over > * {
+  pointer-events: none;
+}
+.dropzone .btn {
+  margin-top: 19px;
+  min-width: 144px;
+}
+.dropzone h3 {
+  font-size: 18px;
+}
+.dropIcon {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  margin-bottom: 23px;
+}
+.fileStack,
+.fileStack:before,
+.fileStack:after {
+  width: 57px;
+  height: 68px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #acbef0;
+  box-shadow: 0 3px 8px #152e6315;
+}
+.fileStack {
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+}
+.fileStack:before,
+.fileStack:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  transform: translate(-12px, 1px) rotate(-16deg);
+  background: #e2ecff;
+}
+.fileStack:after {
+  transform: translate(12px, 1px) rotate(16deg);
+  background: #d4e4ff;
+}
+.fileStack span {
+  position: absolute;
+  bottom: -6px;
+  right: -8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--blue);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: white;
+}
+.privacy {
+  gap: 8px;
+  font-size: 12px;
+}
+.privacy svg,
+.paste svg:first-child,
+.method summary svg:first-child {
+  color: var(--blue);
+}
+.paste {
+  border-block: 1px solid var(--rule);
+  padding-block: 16px;
+}
+.paste textarea {
+  height: auto;
+  min-height: 105px;
+  padding: 10px 12px;
+  margin: 16px 0;
+  font:
+    12px/1.6 var(--font-mono),
+    monospace;
+}
+.example {
+  background:
+    radial-gradient(ellipse at 100% 0%, #2051ca 0%, transparent 63%),
+    linear-gradient(132deg, #081634, #102c73);
+  border-radius: var(--radius);
+  padding: clamp(24px, 2.5vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.example .contours {
+  height: 40%;
+  mask-image: linear-gradient(90deg, transparent 52%, #000), linear-gradient(#000, transparent);
+  mask-composite: intersect;
+}
+.exampleDate {
+  font-size: 13px;
+  color: #c1dbff;
+  font-weight: 500;
+}
+.example h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  margin: 14px 0 8px;
+  color: white;
+}
+.example > p {
+  color: #cedcf8;
+  line-height: 1.55;
+}
+.exampleData {
+  width: 100%;
+  background: #ffffff0d;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  padding: 19px 20px;
+  margin: 22px 0;
+  font-size: 13px;
+}
+.exampleData .between > span,
+.exampleNumbers small,
+.exampleGoal {
+  color: #c3d6ff;
+}
+.marginBars {
+  margin: 18px 0 12px;
+  display: grid;
+  gap: 13px;
+}
+.marginBars > div {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 12px;
+}
+.marginBars strong {
+  text-align: right;
+}
+.track {
+  background: #ffffff29;
+  border-radius: 3px;
+  height: 10px;
+  position: relative;
+}
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #73cdff;
+}
+.marginBars > div + div .track span {
+  background: #ffb269;
+}
+.track b {
+  position: absolute;
+  top: -4px;
+  height: 18px;
+  width: 2px;
+  background: white;
+}
+.exampleGoal {
+  display: flex;
+  font-size: 11px;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.exampleGoal span {
+  height: 10px;
+  width: 2px;
+  background: white;
+}
+.exampleNumbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid #ffffff30;
+  font-weight: 600;
+  font-size: 17px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exampleNumbers small {
+  display: block;
+  font-size: 12px;
+  font-weight: 430;
+  margin-bottom: 4px;
+}
+.exampleNumbers svg {
+  display: inline-block;
+  margin-top: -3px;
+}
+.exampleNumbers div:nth-child(2) {
+  color: #ffc283;
+}
+.example .inlineControls {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.lightLink {
+  font-size: 13px;
+  color: #e1ecff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lightLink:hover {
+  color: white;
+}
+.reportHead h2:focus {
+  outline: none;
+}
+.reportHead {
+  gap: 16px;
+  margin: 28px 0 20px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.reportActions {
+  flex-wrap: wrap;
+}
+.reportActions .check {
+  margin-right: 10px;
+}
+.problems {
+  margin: 18px 0;
+  display: grid;
+  gap: 6px;
+}
+.impactStats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: var(--gap);
+}
+.impactStats .metric > strong {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.impactStats .metric em {
+  font-style: normal;
+  color: var(--muted);
+  font-weight: 470;
+  font-size: 0.68em;
+  letter-spacing: -0.025em;
+}
+.impactStats .gauge {
+  color: #ed9939;
+}
+.filters,
+.paging {
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+.filters .field {
+  height: 36px;
+  max-width: 180px;
+}
+.skuRow {
+  grid-template-columns: minmax(160px, 1.6fr) repeat(5, minmax(0, 1fr)) 18px;
+  overflow-wrap: anywhere;
+}
+.skuRow > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.skuRow small.status {
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  padding: 1px 7px;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 0;
+  font-weight: 530;
+}
+.status.below {
+  color: #995108;
+  background: #fff2d9;
+}
+.status.meets {
+  color: #194eae;
+  background: #eaf2ff;
+}
+.status.newBelow {
+  color: #b32b41;
+  background: #ffeaee;
+}
+.skuRow .priceSuggestion {
+  font-weight: 600;
+}
+.paging {
+  border-top: 1px solid var(--border);
+  padding-block: 16px;
+}
+
+/* Reference pages */
+.method {
+  margin-top: var(--gap);
+}
+.method summary {
+  font-size: 15px;
+}
+.methodBody {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+.methodBody dl div,
+.rule {
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+.methodBody dt {
+  min-width: 34%;
+  font-weight: 600;
+  color: var(--ink);
+}
+.methodBody dd {
+  color: var(--muted);
+  font-weight: 450;
+  flex: 1;
+}
+.methodBody p,
+.developerGrid p,
+.sourceList p {
+  line-height: 1.65;
+  color: var(--muted);
+}
+.developerGrid h2,
+.sourceList h2 {
+  font-size: 19px;
+  gap: 11px;
+}
+.developerGrid p,
+.sourceList p {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.developerGrid .inlineControls {
+  margin-top: 20px;
+  background: var(--paper);
+  padding: 8px 10px 8px 14px;
+  border-radius: 9px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--action);
+  font-size: 13px;
+}
+.developerGrid .privacy {
+  align-items: flex-start;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.developerGrid .privacy svg {
+  margin-top: 2px;
+}
+.sourceList article {
+  display: flex;
+  flex-direction: column;
+}
+.sourceList .sourceTerms {
+  margin-top: 17px;
+  background: #f5f8fd;
+  border-radius: 9px;
+  padding: 10px 15px;
+}
+.sourceTerms div {
+  align-items: baseline;
+}
+.sourceTerms dd {
+  text-align: right;
+}
+.sourceTerms dt {
+  flex-shrink: 0;
+}
+.sourceList .rule p {
+  font-size: 13px;
+}
+.sourceList .legal {
+  font-size: 13px;
+}
+.sourceList:has(details[open]) article {
+  align-self: start;
+}
+.sourceList .between {
+  flex-wrap: wrap;
+}
+.sourceList details {
+  padding-top: 18px;
+  margin-top: auto;
+}
+.sourceList summary {
+  color: var(--action);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.sourceList summary + .rule {
+  margin-top: 12px;
+}
+.developerGrid h2:not(:first-child) {
+  margin-top: 30px;
+}
+.developerGrid .rule:first-of-type {
+  margin-top: 20px;
+}
+.rule code {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--action);
+}
+.rule p {
+  margin: 6px 0 0;
+}

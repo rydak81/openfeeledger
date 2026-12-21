@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   FileSpreadsheet,
   UploadCloud,
@@ -13,13 +13,28 @@ import {
   Search,
   ArrowLeft,
   CalendarDays,
+  TrendingDown,
+  Layers,
+  Target,
+  Wallet,
+  ClipboardList,
+  BookOpen,
 } from "lucide-react";
+import { Contours, Gauge } from "./Metrics";
 import { analyzeCatalog, templateCsv, exportCsv, errorCsv, maxBytes } from "@shared/fee-engine/catalog";
 import { sample, analyzeRows, assumptions, type Analysis, type Projection } from "@shared/fee-engine/impact";
 import { usd, pct, downloadCsv } from "@/lib/format";
 
 const demo = analyzeRows(sample.map((values, i) => ({ values, row: i + 2 })));
 const example = demo.results[0];
+const exampleMargins = [
+  ["Current", example.oldMarginPct],
+  ["Projected", example.newMarginPct],
+] as const;
+// Use a common axis, including the target, with headroom to the next five points.
+const axisMax =
+  Math.ceil(Math.max(example.oldMarginPct, example.newMarginPct, example.targetMarginPct) / 5) * 5;
+const position = (n: number) => (n * 100) / axisMax + "%";
 function formatChange(n: number | null) {
   return n !== null && n > 0 ? "+" + usd(n) : usd(n);
 }
@@ -30,7 +45,7 @@ function Method() {
   return (
     <details className="panel method">
       <summary>
-        File format and calculation method <ChevronDown size={18} />
+        <BookOpen size={18} /> File format and calculation method <ChevronDown size={18} />
       </summary>
       <div className="methodBody">
         <h3>Prepare a US catalog</h3>
@@ -92,13 +107,20 @@ function SkuRow({ r }: { r: Projection }) {
       <button className="skuRow" aria-expanded={open} onClick={() => toggle(!open)}>
         <span>
           <strong>{r.sku}</strong>
-          <small className={r.status === "Meets target" ? "gain" : "loss"}>{r.status}</small>
+          <small
+            className={
+              "status " +
+              (r.status === "Meets target" ? "meets" : r.status === "Newly below" ? "newBelow" : "below")
+            }
+          >
+            {r.status}
+          </small>
         </span>
         <span>{pct(r.oldMarginPct)}</span>
         <span className={r.status === "Meets target" ? "" : "loss"}>{pct(r.newMarginPct)}</span>
         <span className={changeColor(r.perUnitChange)}>{formatChange(r.perUnitChange)}</span>
         <strong className={changeColor(r.monthlyChange)}>{formatChange(r.monthlyChange)}</strong>
-        <span>{usd(r.targetPrice)}</span>
+        <span className="priceSuggestion">{usd(r.targetPrice)}</span>
         <ChevronDown size={15} />
       </button>
       {open && (
@@ -130,6 +152,13 @@ function SkuRow({ r }: { r: Projection }) {
   );
 }
 function Results({ a, name, reset }: { a: Analysis; name: string; reset: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const title = heading.current;
+    if (!title) return;
+    title.focus({ preventScroll: true });
+    if (title.getBoundingClientRect().top < 76) title.scrollIntoView({ block: "start" });
+  }, []);
   const [redact, setRedact] = useState(false);
   const [filter, setFilter] = useState("All SKUs");
   const [search, setSearch] = useState("");
@@ -146,7 +175,7 @@ function Results({ a, name, reset }: { a: Analysis; name: string; reset: () => v
     <>
       <div className="between reportHead">
         <div>
-          <h2>
+          <h2 ref={heading} tabIndex={-1}>
             <FileSpreadsheet /> {name}
           </h2>
           <p className="hint">
@@ -192,85 +221,118 @@ function Results({ a, name, reset }: { a: Analysis; name: string; reset: () => v
         </div>
       )}
       {s.complete > 0 && (
-        <section className="panel resultPanel">
+        <section className="resultPanel">
           <div className="stats impactStats" aria-live="polite">
-            {[
-              ["Monthly change", formatChange(s.monthlyChange), changeColor(s.monthlyChange)],
-              ["Annualized change", formatChange(s.annualChange), changeColor(s.annualChange)],
-              ["Monthly losses only", usd(s.monthlyLoss), ""],
-              ["Below target", s.below + " of " + s.complete, ""],
-            ].map(([label, value, color]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <strong className={color}>{value}</strong>
+            <div className="metric feature">
+              <Contours />
+              <div className="metricTitle">
+                <Wallet />
+                Monthly change
               </div>
-            ))}
-          </div>
-          <div className="between filters">
-            <div>
-              <h2>SKU breakdown</h2>
-              <p className="hint">{s.newlyBelow} newly below target · largest monthly losses first</p>
+              <strong>{formatChange(s.monthlyChange)}</strong>
+              <small>
+                Across {s.complete.toLocaleString("en-US")} {s.complete === 1 ? "SKU" : "SKUs"}
+              </small>
             </div>
-            <div className="inlineControls">
-              <label className="field">
-                <Search size={16} />
-                <input
-                  value={search}
-                  type="search"
-                  placeholder="Search SKU"
-                  aria-label="Search SKU"
+            <div className="metric">
+              <div className="metricTitle">
+                <CalendarDays />
+                Annualized change
+              </div>
+              <strong className={changeColor(s.annualChange)}>{formatChange(s.annualChange)}</strong>
+              <small>At current volume</small>
+            </div>
+            <div className="metric">
+              <div className="metricTitle">
+                <TrendingDown />
+                Gross monthly loss
+              </div>
+              <strong>{usd(s.monthlyLoss)}</strong>
+              <small>{usd(s.monthlyGain)} in offsetting gains</small>
+            </div>
+            <div className="metric">
+              <div className="metricTitle">
+                <Target />
+                Below target
+              </div>
+              <strong className={s.complete >= 1000 ? "long" : ""}>
+                {s.below} <em>of {s.complete}</em>
+              </strong>
+              <small>{s.newlyBelow} newly below target</small>
+              <Gauge value={(100 * s.below) / s.complete} />
+            </div>
+          </div>
+          <div className="panel skuPanel">
+            <div className="between filters">
+              <div>
+                <h2>SKU breakdown</h2>
+                <p className="hint">Sorted by monthly impact, largest losses first</p>
+              </div>
+              <div className="inlineControls">
+                <label className="field">
+                  <Search size={16} />
+                  <input
+                    value={search}
+                    type="search"
+                    placeholder="Search SKU"
+                    aria-label="Search SKU"
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setOffset(0);
+                    }}
+                  />
+                </label>
+                <select
+                  aria-label="Filter SKUs"
+                  value={filter}
                   onChange={(e) => {
-                    setSearch(e.target.value);
+                    setFilter(e.target.value);
                     setOffset(0);
                   }}
-                />
-              </label>
-              <select
-                aria-label="Filter SKUs"
-                value={filter}
-                onChange={(e) => {
-                  setFilter(e.target.value);
-                  setOffset(0);
-                }}
-              >
-                {["All SKUs", "All below target", "Newly below", "Meets target"].map((f) => (
-                  <option key={f}>{f}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div className="skuRow columnLabels">
-            <span>SKU</span>
-            <span>Old margin</span>
-            <span>New margin</span>
-            <span>Per unit Δ</span>
-            <span>Monthly Δ</span>
-            <span>Target price</span>
-            <span />
-          </div>
-          {results.slice(offset, offset + rowLimit).map((r) => (
-            <SkuRow r={r} key={r.sku} />
-          ))}
-          {!results.length && <p className="p-5">No matching SKUs.</p>}
-          <div className="between paging">
-            <p className="hint">
-              {results.length ? offset + 1 : 0}–{Math.min(offset + rowLimit, results.length)} of{" "}
-              {results.length} · Open a row for costs
-            </p>
-            {results.length > rowLimit && (
-              <div className="inlineControls">
-                <button className="btn small" disabled={!offset} onClick={() => setOffset(offset - rowLimit)}>
-                  <ArrowLeft size={15} /> Previous
-                </button>
-                <button
-                  className="btn small"
-                  disabled={offset + rowLimit >= results.length}
-                  onClick={() => setOffset(offset + rowLimit)}
                 >
-                  Next <ArrowRight size={15} />
-                </button>
+                  {["All SKUs", "All below target", "Newly below", "Meets target"].map((f) => (
+                    <option key={f}>{f}</option>
+                  ))}
+                </select>
               </div>
-            )}
+            </div>
+            <div className="skuRow columnLabels">
+              <span>SKU</span>
+              <span>Old margin</span>
+              <span>New margin</span>
+              <span>Per unit Δ</span>
+              <span>Monthly Δ</span>
+              <span>Target price</span>
+              <span />
+            </div>
+            {results.slice(offset, offset + rowLimit).map((r) => (
+              <SkuRow r={r} key={r.sku} />
+            ))}
+            {!results.length && <p className="p-5">No matching SKUs.</p>}
+            <div className="between paging">
+              <p className="hint">
+                {results.length ? offset + 1 : 0}–{Math.min(offset + rowLimit, results.length)} of{" "}
+                {results.length} · Open a row for costs
+              </p>
+              {results.length > rowLimit && (
+                <div className="inlineControls">
+                  <button
+                    className="btn small"
+                    disabled={!offset}
+                    onClick={() => setOffset(offset - rowLimit)}
+                  >
+                    <ArrowLeft size={15} /> Previous
+                  </button>
+                  <button
+                    className="btn small"
+                    disabled={offset + rowLimit >= results.length}
+                    onClick={() => setOffset(offset + rowLimit)}
+                  >
+                    Next <ArrowRight size={15} />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}
@@ -328,7 +390,10 @@ export default function Analyzer() {
         <div className="uploadGrid">
           <section className="panel uploadPanel">
             <div className="between">
-              <h2>Upload your catalog</h2>
+              <h2>
+                <Layers />
+                Upload your catalog
+              </h2>
               <button className="linkBtn" onClick={saveTemplate}>
                 <Download size={16} />
                 CSV template
@@ -349,7 +414,10 @@ export default function Analyzer() {
               }}
             >
               <div className="dropIcon">
-                <UploadCloud size={27} />
+                <div className="fileStack" aria-hidden="true">
+                  <FileSpreadsheet size={34} />
+                  <span>CSV</span>
+                </div>
               </div>
               <h3>Drop your CSV or TSV here</h3>
               <p className="hint">Up to 5,000 SKUs · 2 MB maximum</p>
@@ -365,6 +433,7 @@ export default function Analyzer() {
                 }}
               />
               <button className="btn primary" disabled={busy} onClick={() => picker.current?.click()}>
+                <UploadCloud size={17} />
                 {busy ? "Reading file…" : "Choose file"}
               </button>
             </div>
@@ -376,6 +445,7 @@ export default function Analyzer() {
             )}
             <details className="paste">
               <summary>
+                <ClipboardList size={17} />
                 Paste spreadsheet rows <ChevronDown size={16} />
               </summary>
               <textarea
@@ -391,55 +461,74 @@ export default function Analyzer() {
               </button>
             </details>
             <p className="privacy">
-              <LockKeyhole size={15} /> Processed in this browser. Your catalog stays on this device.
+              <LockKeyhole size={15} /> Your catalog stays on this device. Calculations run in this browser.
             </p>
           </section>
           <aside className="example">
+            <Contours />
             <div className="exampleDate">
-              <CalendarDays size={16} /> January 15, 2027
+              <CalendarDays size={16} /> Effective January 15, 2027
             </div>
-            <h2>What changes for your SKUs?</h2>
+            <h2>Will your margins hold?</h2>
             <p>
-              Use comparable old and new fulfillment fees from your Amazon fee preview. Amazon reports a $0.19
-              average increase. Individual fees can rise or fall.
+              Amazon’s $0.19 average increase varies by SKU. Use the current and proposed fulfillment fees
+              from your fee preview.
             </p>
             <div className="exampleData">
               <div className="between">
                 <strong>Example · {example.sku}</strong>
                 <span>{example.monthlyUnits} units / month</span>
               </div>
+
+              <div className="marginBars">
+                {exampleMargins.map(([label, value]) => (
+                  <div key={label}>
+                    <span>{label}</span>
+                    <div className="track">
+                      <span style={{ width: position(value) }} />
+                      <b style={{ left: position(example.targetMarginPct) }} />
+                    </div>
+                    <strong>{pct(value)}</strong>
+                  </div>
+                ))}
+              </div>
+              <p className="exampleGoal">
+                <span />
+                {example.targetMarginPct}% target margin
+              </p>
               <div className="exampleNumbers">
                 <div>
-                  <small>Old margin</small>
-                  {pct(example.oldMarginPct)}
-                </div>
-                <ArrowRight size={17} />
-                <div>
-                  <small>New margin</small>
-                  {pct(example.newMarginPct)}
+                  <small>FBA fee per unit</small>
+                  {usd(example.oldFulfillment)} <ArrowRight size={15} /> {usd(example.newFulfillment)}
                 </div>
                 <div>
-                  <small>Monthly Δ</small>
+                  <small>Monthly change</small>
                   {usd(example.monthlyChange)}
+                </div>
+                <div>
+                  <small>Target price</small>
+                  {usd(example.targetPrice)}
                 </div>
               </div>
             </div>
-            <button
-              className="btn"
-              disabled={busy}
-              onClick={() => {
-                setPaste("");
-                show({ name: "Sample catalog · invented SKUs", a: demo });
-              }}
-            >
-              Try sample catalog <ChevronRight size={16} />
-            </button>
-            <button
-              className="lightLink"
-              onClick={() => downloadCsv("sample-amazon-2027.csv", templateCsv(true))}
-            >
-              Download sample CSV
-            </button>
+            <div className="inlineControls">
+              <button
+                className="btn"
+                disabled={busy}
+                onClick={() => {
+                  setPaste("");
+                  show({ name: "Sample catalog", a: demo });
+                }}
+              >
+                Try sample catalog <ChevronRight size={16} />
+              </button>
+              <button
+                className="lightLink"
+                onClick={() => downloadCsv("sample-amazon-2027.csv", templateCsv(true))}
+              >
+                Download sample CSV
+              </button>
+            </div>
           </aside>
         </div>
       )}

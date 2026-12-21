@@ -1,5 +1,5 @@
 import { canonical, origin, repo } from "@/lib/site";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Cloud, SquareTerminal, Blocks, ShieldCheck } from "lucide-react";
 import { Endpoint } from "@/components/Endpoint";
 export const metadata = { ...canonical("/developers"), title: "MCP developer setup | OpenFeeLedger" };
 export default function Developers() {
@@ -10,24 +10,31 @@ export default function Developers() {
           <h1>Connect your AI assistant</h1>
           <p>Read-only Model Context Protocol tools for fee and margin estimates.</p>
         </div>
-        <a className="btn" href={repo}>
+        <a className="btn" href={repo + "#connect-an-ai-assistant"}>
           Setup guide <ArrowUpRight size={16} />
         </a>
       </div>
       <div className="developerGrid">
         <article className="panel">
-          <h2>Streamable HTTP</h2>
+          <h2>
+            <Cloud />
+            Streamable HTTP
+          </h2>
           <p>
             Enter the MCP URL in a client that supports remote servers. Use a publicly reachable HTTPS
             deployment for hosted assistants.
           </p>
           <Endpoint origin={origin} />
-          <p>
+          <p className="privacy">
+            <ShieldCheck size={17} />
             This stateless endpoint needs no login. Only submit information you are authorized to share with
             the server and your AI provider. The website calculator and catalog upload run locally without
             calling it.
           </p>
-          <h2>Local stdio</h2>
+          <h2>
+            <SquareTerminal />
+            Local stdio
+          </h2>
           <p>Clone the repository, run npm ci at the root and point your client at the local script.</p>
           <pre>
             {JSON.stringify(
@@ -45,7 +52,10 @@ export default function Developers() {
           </pre>
         </article>
         <article className="panel">
-          <h2>Available tools</h2>
+          <h2>
+            <Blocks />
+            Available tools
+          </h2>
           {Object.entries({
             get_fees: "Look up dated fee schedules, category IDs and comparable keys.",
             calculate_margin: "Estimate one order. Check unconfirmedFields and warnings.",

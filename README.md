@@ -4,7 +4,7 @@ Compare selling fees across six US channels, test an Amazon fulfillment change a
 
 ## Try the 2027 Amazon Margin Impact Analyzer
 
-Open [Amazon 2027](http://localhost:3000/amazon-2027) on your local installation. Select **Try sample catalog** or [download the sample CSV](examples/amazon-2027-sample.csv). The four invented SKUs show $132.50 in monthly losses, $11.25 in gains and a net change of −$121.25 per month. DESK-01 falls from 21% to 19%. The model suggests $25.39 to restore a 20% contribution margin.
+Open [Amazon 2027](http://localhost:3000/amazon-2027) on your local installation. On the [import screen](screenshots/catalog-upload.png), select **Try sample catalog** or [download the sample CSV](examples/amazon-2027-sample.csv). The four invented SKUs show $132.50 in monthly losses, $11.25 in gains and a net change of −$121.25 per month. DESK-01 falls from 21% to 19%. The model suggests $25.39 to restore a 20% contribution margin.
 
 ![Sample catalog showing margin exceptions and target prices](screenshots/amazon-2027.png)
 
@@ -31,7 +31,7 @@ The analyzer deducts the rounded referral charge, costs and fulfillment from the
 
 ![Calculator with per-channel contribution and fee comparison](screenshots/calculator.png)
 
-Open [the calculator](http://localhost:3000) and enter one order. Expand a channel to override costs, see source dates, solve for a target price and inspect the matching MCP arguments. Use **Channel settings** to choose a Shopify plan, allocate the monthly subscription, price an external gateway, set Etsy Offsite Ads or confirm an eligible TikTok promotion. The [methodology page](http://localhost:3000/sources) lists sources and assumptions.
+Open [the calculator](http://localhost:3000) and enter one order. Switch between the table and [chart view](screenshots/chart.png) to compare contribution, margin or fees. Hover over an order split or focus a row with the keyboard to inspect its dollar amounts. Expand a channel to override costs, see source dates, solve for a target price and inspect the matching MCP arguments. Use **Channel settings** to choose a Shopify plan, allocate the monthly subscription, price an external gateway, set Etsy Offsite Ads or confirm an eligible TikTok promotion. The [methodology page](http://localhost:3000/sources) lists sources and assumptions.
 
 - Revenue includes buyer-paid shipping and excludes sales tax. Buyer tax affects eBay fees and applicable Etsy and Shopify processing charges. The estimator assumes a single unit per order. Individual marketplace discounts and exceptions can affect actual charges.
 - Dollar amounts use cents, rates use hundredths of a percentage point and each modeled charge rounds half up. The order calculator requotes tiers for target prices. A general category substitution in a comparison is flagged where a channel uses category-specific fees.

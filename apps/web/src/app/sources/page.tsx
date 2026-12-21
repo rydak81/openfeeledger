@@ -1,8 +1,77 @@
 import { DATASET } from "@/lib/fee-engine";
+import { usd } from "@/lib/format";
+import type { MarketplaceSchedule } from "@shared/fee-engine/engine";
 import { canonical, repo } from "@/lib/site";
 import ChannelMark from "@/components/ChannelMark";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 export const metadata = { ...canonical("/sources"), title: "Fee sources and assumptions | OpenFeeLedger" };
+function Schedule({ m }: { m: MarketplaceSchedule }) {
+  const base = m.categories.find((c) => c.comparableKey === "general")!;
+  return (
+    <>
+      <dl className="sourceTerms">
+        {m.plans ? (
+          Object.values(m.plans).map((plan) => (
+            <div key={plan.label}>
+              <dt>
+                {plan.label} · ${plan.monthlyUsd}/mo
+              </dt>
+              <dd>
+                {plan.cardPct}% + {usd(plan.cardFlat)}
+              </dd>
+            </div>
+          ))
+        ) : (
+          <>
+            <div>
+              <dt>{m.feeName}</dt>
+              <dd>
+                {base.tiers
+                  ? base.tiers[0].pct + "% through " + usd(base.tiers[0].upTo)
+                  : base.referralPct + "%"}
+                {base.minFee ? " · " + usd(base.minFee) + " minimum" : ""}
+              </dd>
+            </div>
+            <div>
+              <dt>Monthly plan</dt>
+              <dd>{m.accountFeeMonthly ? usd(m.accountFeeMonthly) + " Professional" : "None required"}</dd>
+            </div>
+            {m.smallOrderFee && (
+              <div>
+                <dt>Order fee</dt>
+                <dd>
+                  {usd(m.smallOrderFee.amount)} through ${m.smallOrderFee.upTo}, then {usd(m.perOrderFee)}
+                </dd>
+              </div>
+            )}
+            {m.listingFee !== null && (
+              <div>
+                <dt>Listing</dt>
+                <dd>{usd(m.listingFee)}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Processing</dt>
+              <dd>
+                {m.paymentProcessingPct !== null
+                  ? m.paymentProcessingPct + "% + " + usd(m.paymentProcessingFlat)
+                  : "Included"}
+              </dd>
+            </div>
+          </>
+        )}
+      </dl>
+      <p className="legal">
+        {m.plans
+          ? "US online card rates. An external gateway has its own fee plus a plan surcharge."
+          : "Rates shown for " + base.label + "."}{" "}
+        {m.fulfillmentProgram
+          ? m.fulfillmentProgram + " costs vary by item."
+          : "Enter fulfillment costs separately."}
+      </p>
+    </>
+  );
+}
 export default function Sources() {
   return (
     <>
@@ -23,49 +92,40 @@ export default function Sources() {
                 <ChannelMark id={m.slug} />
                 {m.name}
               </h2>
-              <a className="textLink" target="_blank" rel="noreferrer" href={m.sourceUrl}>
+              <a
+                className="textLink"
+                target="_blank"
+                rel="noreferrer"
+                href={m.sourceUrl}
+                aria-label={m.name + " fee source checked " + m.verifiedAt}
+              >
                 {m.verifiedAt}
                 <ArrowUpRight size={15} />
               </a>
             </div>
-            <p>
-              {m.accountFeeNote} {m.paymentProcessingNote}
-            </p>
-            <p>{m.fulfillmentFeeNote}</p>
-            {m.plans && (
-              <p>
-                {Object.values(m.plans)
-                  .map(
-                    (p) =>
-                      p.label +
-                      " " +
-                      p.cardPct +
-                      "% + $" +
-                      p.cardFlat.toFixed(2) +
-                      " or " +
-                      p.thirdPartyPct +
-                      "% plus gateway fee",
-                  )
-                  .join(" · ")}
-              </p>
-            )}
-            {m.smallOrderFee && (
-              <p>
-                Order fee of ${m.smallOrderFee.amount.toFixed(2)} through ${m.smallOrderFee.upTo} and $
-                {m.perOrderFee?.toFixed(2)} above.
-              </p>
-            )}
-            {m.offsiteAds && (
-              <p>
-                ${m.listingFee?.toFixed(2)} listing fee. Offsite Ads at {m.offsiteAds.under10kPct}% or{" "}
-                {m.offsiteAds.over10kPct}% when attributed, capped at ${m.offsiteAds.capUsd}.
-              </p>
-            )}
+            <Schedule m={m} />
             <details>
               <summary>
-                {m.categories.length} category rules
+                {m.plans ? "Plan and gateway details" : m.categories.length + " category rules"}
                 <ChevronDown size={16} />
               </summary>
+              {m.plans &&
+                Object.values(m.plans).map((plan) => (
+                  <div className="rule" key={plan.label}>
+                    <strong>{plan.label}</strong>
+                    <p>
+                      ${plan.annualMonthlyUsd}/month billed annually · {plan.thirdPartyPct}% surcharge for a
+                      third-party processor.
+                    </p>
+                  </div>
+                ))}
+              {m.offsiteAds && (
+                <p>
+                  Offsite Ads cost {m.offsiteAds.under10kPct}% or {m.offsiteAds.over10kPct}% on an attributed
+                  sale, capped at {usd(m.offsiteAds.capUsd)} per order.
+                </p>
+              )}
+              {m.slug === "amazon" && <p>{m.accountFeeNote}</p>}
               {m.categories.map((c) => (
                 <div className="rule" key={c.slug}>
                   <strong>{c.label}</strong>
@@ -74,7 +134,13 @@ export default function Sources() {
                       ? c.tiers
                           .map(
                             (t) =>
-                              t.pct + "% " + (t.upTo === null ? "above last threshold" : "up to $" + t.upTo),
+                              t.pct +
+                              "% " +
+                              (t.upTo === null
+                                ? c.tierMode === "whole"
+                                  ? "above the last threshold"
+                                  : "on the remaining amount"
+                                : "up to $" + t.upTo),
                           )
                           .join(" · ") +
                         " (" +

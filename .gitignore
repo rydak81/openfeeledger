@@ -11,3 +11,7 @@ coverage/
 .pnpm-store/
 apps/web/.next/
 apps/web/node_modules/
+
+test-results/
+playwright-report/
+*.tsbuildinfo

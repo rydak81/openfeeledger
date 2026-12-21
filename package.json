@@ -1,19 +1,38 @@
 {
   "name": "openfeeledger",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Open-source US marketplace fee dataset, profit calculator, and MCP server.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0"
   },
   "scripts": {
-    "test:engine": "node --test packages/fee-engine/src/engine.test.ts",
-    "test:mcp": "node --test packages/mcp-server/src/server.test.ts",
-    "test": "node --test packages/fee-engine/src/engine.test.ts packages/mcp-server/src/server.test.ts",
+    "test:engine": "node --test packages/fee-engine/src/*.test.ts",
+    "test:mcp": "node --test packages/mcp-server/src/*.test.ts",
+    "test": "node --test packages/fee-engine/src/*.test.ts packages/mcp-server/src/*.test.ts",
     "mcp": "node packages/mcp-server/src/server.ts",
     "build:web": "pnpm --dir apps/web build",
-    "dev:web": "pnpm --dir apps/web dev"
+    "dev:web": "pnpm --dir apps/web dev",
+    "typecheck": "tsc --noEmit",
+    "data:check": "node scripts/fees.ts",
+    "data:generate": "node scripts/fees.ts --write",
+    "test:web": "playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "papaparse": "^5.7.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "yaml": "^2.9.1"
   }
 }

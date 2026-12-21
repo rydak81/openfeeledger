@@ -1,69 +1,92 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { handleMcp } from "./http.ts";
+import { sample } from "../../fee-engine/src/impact.ts";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const serverPath = resolve(__dirname, "./server.ts");
-
-function runMcpSession(requests: object[]): Promise<Record<string, unknown>[]> {
-  return new Promise((res, rej) => {
-    const child = spawn(process.execPath, [serverPath], { stdio: ["pipe", "pipe", "pipe"] });
-    let out = "";
-    let err = "";
-    child.stdout.on("data", (d) => (out += d.toString()));
-    child.stderr.on("data", (d) => (err += d.toString()));
-    child.on("error", rej);
-    child.on("close", (code) => {
-      if (code !== 0) return rej(new Error(`MCP exited ${code}: ${err}`));
-      const lines = out.trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
-      res(lines);
-    });
-    for (const r of requests) child.stdin.write(JSON.stringify(r) + "\n");
-    child.stdin.end();
+const order = { marketplace: "amazon", salePrice: 40, cogs: 10, fulfillmentCost: 5.5, adSpend: 0 };
+test("Official client negotiates stdio, pings, discovers and calls all five tools", async (t) => {
+  const client = new Client({ name: "integration-test", version: "1" });
+  t.after(() => client.close());
+  await client.connect(
+    new StdioClientTransport({
+      command: process.execPath,
+      args: [fileURLToPath(new URL("./server.ts", import.meta.url))],
+    }),
+  );
+  assert.equal(client.getServerVersion()?.name, "openfeeledger-mcp");
+  assert.deepEqual(await client.ping(), {});
+  const { tools } = await client.listTools();
+  assert.deepEqual(
+    tools.map((t) => t.name),
+    ["get_fees", "calculate_margin", "compare_marketplaces", "calculate_target_price", "analyze_fee_changes"],
+  );
+  assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint && tool.outputSchema));
+  async function call(name: string, args: Record<string, unknown>) {
+    const response = await client.callTool({ name, arguments: args });
+    assert.ok(!response.isError, JSON.stringify(response.content));
+    const text = (response.content as { text: string }[])[0].text;
+    const data = JSON.parse(text);
+    assert.deepEqual(response.structuredContent, data);
+    return data;
+  }
+  assert.equal((await call("get_fees", {})).marketplaces.length, 6);
+  const margin = await call("calculate_margin", order);
+  assert.equal(margin.totalMarketplaceFees, 6);
+  assert.equal(margin.netProfit, 18.5);
+  assert.equal((await call("calculate_margin", { ...order, fulfillmentCost: null })).netProfit, null);
+  const comparison = await call("compare_marketplaces", {
+    salePrice: 40,
+    overrides: { amazon: { cogs: 12 } },
   });
+  assert.equal(comparison.results.length, 6);
+  assert.equal(comparison.results.find((r: { marketplace: string }) => r.marketplace === "amazon").cogs, 12);
+  assert.equal(
+    (await call("calculate_target_price", { ...order, salePrice: 25, adSpend: 1, targetMarginPct: 20 }))
+      .price,
+    25.39,
+  );
+  assert.equal((await call("analyze_fee_changes", { rows: sample })).summary.monthlyChange, -121.25);
+  for (const args of [
+    { ...order, cogs: -2 },
+    { ...order, cogs: "10" },
+    { ...order, category: "unknown" },
+    { ...order, typo: 1 },
+  ]) {
+    assert.ok((await client.callTool({ name: "calculate_margin", arguments: args })).isError);
+  }
+  assert.ok(
+    (await client.callTool({ name: "analyze_fee_changes", arguments: { rows: Array(101).fill(sample[0]) } }))
+      .isError,
+  );
+});
+function request(body: string, origin?: string) {
+  return handleMcp(
+    new Request("http://localhost/mcp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+        ...(origin ? { origin } : {}),
+      },
+      body,
+    }),
+  );
 }
-
-test("MCP server responds to initialize, tools/list, get_fees, and calculate_margin over stdio", async () => {
-  const responses = await runMcpSession([
-    { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
-    { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
-    { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_fees", arguments: {} } },
-    {
-      jsonrpc: "2.0",
-      id: 4,
-      method: "tools/call",
-      params: {
-        name: "calculate_margin",
-        arguments: { marketplace: "amazon", category: "everything-else", salePrice: 40, cogs: 10, fulfillmentCost: 5.5 },
-      },
-    },
-    {
-      jsonrpc: "2.0",
-      id: 5,
-      method: "tools/call",
-      params: {
-        name: "calculate_margin",
-        arguments: { marketplace: "amazon", category: "everything-else", salePrice: 25, cogs: 4.25, fulfillmentCost: null },
-      },
-    },
-  ]);
-
-  assert.equal(responses.length, 5);
-  assert.equal((responses[0].result as { serverInfo: { name: string } }).serverInfo.name, "openfeeledger-mcp");
-  const tools = (responses[1].result as { tools: { name: string }[] }).tools.map((t) => t.name);
-  assert.deepEqual(tools, ["get_fees", "calculate_margin", "compare_marketplaces"]);
-
-  const feeData = JSON.parse((responses[2].result as { content: { text: string }[] }).content[0].text);
-  assert.equal(feeData.marketplaces.length, 6);
-  assert.ok(feeData.marketplaces.some((m: { slug: string }) => m.slug === "tiktok-shop"));
-
-  const marginData = JSON.parse((responses[3].result as { content: { text: string }[] }).content[0].text);
-  assert.equal(marginData.totalMarketplaceFees, 6);
-  assert.equal(marginData.netProfit, 18.5);
-
-  const unknownCost = JSON.parse((responses[4].result as { content: { text: string }[] }).content[0].text);
-  assert.equal(unknownCost.fulfillmentCost, null);
-  assert.equal(unknownCost.netProfit, null);
+test("HTTP MCP returns typed results with no caching and refuses disallowed requests", async () => {
+  const msg = JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: { name: "calculate_margin", arguments: order },
+  });
+  const res = await request(msg);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal((await res.json()).result.structuredContent.netProfit, 18.5);
+  assert.equal((await request(msg, "https://unrelated.example")).status, 403);
+  assert.equal((await request("x".repeat(256 * 1024 + 1))).status, 413);
+  assert.equal((await request("{")).status, 400);
 });

@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
-
+import { origin } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "/",
-      lastModified: new Date("2026-12-18"),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  if (!origin) return [];
+  return ["/", "/amazon-2027", "/sources", "/developers"].map((path) => ({
+    url: new URL(path, origin).href,
+  }));
 }

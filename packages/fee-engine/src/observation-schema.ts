@@ -9,7 +9,7 @@
 export const FEE_SCHEMA_VERSION = "1.0.0" as const;
 
 export type RightsStatus = "confirmed" | "restricted" | "unknown";
-export type ObservationBasis = "synthetic" | "official_published" | "user_supplied";
+export type ObservationBasis = "synthetic" | "official_published" | "user_supplied" | "estimated";
 export type SourceState = "success" | "empty" | "stale" | "unavailable" | "error";
 
 export interface FeeObservation {
@@ -29,7 +29,12 @@ export interface FeeObservation {
 
 const VALID_STATES = new Set<SourceState>(["success", "empty", "stale", "unavailable", "error"]);
 const VALID_RIGHTS = new Set<RightsStatus>(["confirmed", "restricted", "unknown"]);
-const VALID_BASIS = new Set<ObservationBasis>(["synthetic", "official_published", "user_supplied"]);
+const VALID_BASIS = new Set<ObservationBasis>([
+  "synthetic",
+  "official_published",
+  "user_supplied",
+  "estimated",
+]);
 
 export function validateObservation(o: FeeObservation): Readonly<FeeObservation> {
   if (!o || typeof o !== "object" || Array.isArray(o)) {

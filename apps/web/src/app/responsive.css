@@ -1,0 +1,738 @@
+/* Fit the full comparison on compact laptop screens. */
+@media (min-width: 801px) and (max-height: 850px) {
+  .mast {
+    height: 64px;
+  }
+  .pageTitle {
+    margin: 22px auto 20px;
+  }
+  .pageTitle p {
+    margin-top: 3px;
+  }
+  .sidebar {
+    padding: 18px 20px;
+  }
+  .sidebar > .between {
+    margin-bottom: 17px;
+  }
+  .formFields {
+    gap: 15px;
+  }
+  .settings summary {
+    padding: 13px 0;
+  }
+  .tableTop {
+    padding-block: 14px;
+  }
+  .metric {
+    padding-block: 15px;
+  }
+  .metric > strong {
+    margin: 7px 0 4px;
+  }
+  .overview {
+    margin-bottom: 17px;
+  }
+  .channelRow {
+    padding-block: 10px;
+  }
+  .columnLabels {
+    padding-block: 9px;
+  }
+  .tableFoot {
+    padding-block: 13px;
+  }
+}
+@media (max-width: 1140px) {
+  .wrap {
+    width: 94%;
+  }
+  .mast {
+    gap: 24px;
+  }
+  .siteHeader nav {
+    gap: 6px;
+  }
+  .siteHeader nav a {
+    padding-inline: 8px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .calcGrid {
+    grid-template-columns: 276px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 17px;
+  }
+  .pair {
+    gap: 14px 10px;
+  }
+  .stats {
+    gap: 11px;
+  }
+  .metric {
+    padding: 16px;
+  }
+  .gauge,
+  .distribution {
+    right: 16px;
+  }
+  .channelRow {
+    grid-template-columns: 125px minmax(70px, 1fr) 88px 99px 61px 16px;
+    gap: 11px;
+    padding-inline: 17px;
+    font-size: 13px;
+  }
+  .tableTop,
+  .tableFoot {
+    padding-inline: 17px;
+  }
+  .columnLabels {
+    font-size: 12px;
+  }
+  .skuRow {
+    padding-inline: 18px;
+    gap: 12px;
+  }
+  .skuRow > span:first-child {
+    gap: 4px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .exampleNumbers {
+    font-size: 15px;
+  }
+  .exampleData {
+    padding: 15px;
+  }
+}
+@media (max-width: 1000px) {
+  .brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .navTools {
+    gap: 8px;
+  }
+  .github span,
+  .github svg:last-child {
+    display: none;
+  }
+  .github {
+    width: 36px;
+    justify-content: center;
+  }
+  .pageTitle p {
+    font-size: 14px;
+  }
+  .pageTitle .btn {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .calcGrid {
+    grid-template-columns: 255px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 15px;
+  }
+  label {
+    font-size: 12px;
+  }
+  .metric {
+    padding: 14px 12px;
+  }
+  .overview .metricTitle > svg {
+    display: none;
+  }
+  .overview .metricTitle {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .overview .metric small {
+    font-size: 12px;
+  }
+  .overview .metric > strong {
+    font-size: 24px;
+  }
+  .tableTop h2 {
+    font-size: 16px;
+  }
+  .tableTop {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .channelRow {
+    grid-template-columns: minmax(120px, 1fr) 88px 96px 60px 16px;
+  }
+  .channelRow.columnLabels {
+    font-size: 11px;
+  }
+  .legend,
+  .tableMode .channelRow > :nth-child(2) {
+    display: none;
+  }
+  .channelName {
+    gap: 8px;
+  }
+  .chartMode .channelRow {
+    grid-template-columns: 120px minmax(35px, 1fr) minmax(75px, 0.7fr) 16px;
+  }
+  .breakGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skuRow {
+    padding-inline: 13px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .skuRow.columnLabels {
+    font-size: 11px;
+  }
+  .uploadGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .uploadPanel,
+  .method,
+  .sourceList article,
+  .developerGrid article {
+    padding: 19px;
+  }
+  .example {
+    padding: 20px;
+  }
+  .exampleNumbers {
+    font-size: 14px;
+  }
+  .exampleNumbers small {
+    font-size: 11px;
+  }
+  .example .inlineControls {
+    gap: 12px;
+  }
+  .example .btn {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .uploadPanel h2 {
+    font-size: 16px;
+  }
+  .uploadPanel .between {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .siteHeader nav a svg {
+    display: none;
+  }
+  .mast {
+    gap: 18px;
+  }
+  .pageTitle .btn {
+    font-size: 12px;
+  }
+  .tableTop {
+    padding-block: 14px;
+  }
+  .tableTop .inlineControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .skuRow {
+    grid-template-columns: minmax(118px, 1fr) repeat(5, minmax(0, 1fr)) 15px;
+  }
+  .exampleNumbers svg {
+    width: 10px;
+  }
+  .exampleData {
+    padding: 12px;
+  }
+}
+@media (max-width: 800px) {
+  html {
+    scroll-padding: 76px;
+  }
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  .mast {
+    height: 61px;
+    gap: 8px;
+  }
+  .siteHeader nav {
+    display: none;
+  }
+  .siteHeader nav.navOpen {
+    position: absolute;
+    display: grid;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 5px 15px 14px;
+    gap: 3px;
+    box-shadow: 0 14px 24px #07194229;
+  }
+  .siteHeader nav a {
+    height: 46px;
+    padding: 0 13px;
+    font-size: 15px;
+    border-radius: 8px;
+    gap: 12px;
+  }
+  .siteHeader nav a[aria-current] {
+    background: #1d3567;
+  }
+  .siteHeader nav a[aria-current]:after {
+    display: none;
+  }
+  .siteHeader nav a svg {
+    display: block;
+  }
+  .toggle {
+    display: flex;
+    order: 3;
+  }
+  .navTools {
+    gap: 7px;
+  }
+  .switcher.panel {
+    right: -44px;
+  }
+  .pageTitle {
+    margin: 22px 0 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pageTitle .btn {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .calcGrid,
+  .developerGrid,
+  .uploadGrid,
+  .sourceList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 20px;
+  }
+  .sidebar > .between {
+    margin-bottom: 16px;
+  }
+  .formFields {
+    gap: 14px;
+  }
+  .pair {
+    gap: 13px;
+  }
+  .mobileResult {
+    background: var(--tint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 560;
+    color: var(--action);
+    font-size: 13px;
+    position: sticky;
+    top: 68px;
+    z-index: 1;
+    box-shadow: 0 1px 2px #102e5a08;
+  }
+  .mobileResult > span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .mobileResult small {
+    width: 100%;
+    font-size: 11px;
+    display: block;
+    color: #47628f;
+    margin-bottom: 3px;
+  }
+  .mobileResult .block {
+    white-space: nowrap;
+  }
+  .divider {
+    display: none;
+  }
+  label {
+    font-size: 13px;
+  }
+  .field input:not([type="checkbox"]),
+  input:not([type="checkbox"], [type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .sidebar h3 {
+    margin-top: 4px;
+  }
+  .settings summary {
+    padding-block: 14px;
+  }
+  .impactStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview {
+    margin-bottom: 16px;
+  }
+  .gauge,
+  .distribution {
+    width: 46px;
+    right: 12px;
+  }
+  .distribution {
+    height: 36px;
+    gap: 3px;
+  }
+  .tableTop h2 {
+    font-size: 18px;
+  }
+  .tableTop .inlineControls {
+    width: auto;
+  }
+  .reportHead {
+    margin-top: 20px;
+  }
+  .reportActions {
+    gap: 10px;
+  }
+  .reportActions .check {
+    width: 100%;
+  }
+  .filters,
+  .paging {
+    padding: 16px;
+    gap: 14px;
+  }
+  .filters .inlineControls {
+    width: 100%;
+  }
+  .filters .field {
+    min-width: 0;
+  }
+  .skuRow {
+    grid-template-columns: minmax(90px, 1.4fr) 1fr 1fr 1fr 15px;
+  }
+  .skuRow > *:nth-child(2),
+  .skuRow > *:nth-child(4) {
+    display: none;
+  }
+  .skuDetail dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .methodBody dl div {
+    display: block;
+  }
+  .assurances {
+    gap: 10px 17px;
+  }
+  .exampleData {
+    padding: 17px;
+  }
+  .exampleNumbers {
+    font-size: 16px;
+  }
+  .exampleNumbers svg {
+    width: 15px;
+  }
+  .example h2 {
+    font-size: 25px;
+  }
+  .example .inlineControls {
+    gap: 12px 18px;
+  }
+  .uploadPanel h2 {
+    font-size: 18px;
+  }
+  .uploadPanel {
+    gap: 16px;
+  }
+  .dropzone {
+    min-height: 230px;
+    padding-block: 24px;
+  }
+  .privacy {
+    align-items: flex-start;
+  }
+  .privacy svg {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --radius: 12px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .wrap {
+    width: calc(100% - 30px);
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .pageTitle p {
+    font-size: 14px;
+  }
+  .pageActions {
+    gap: 9px;
+  }
+  .pageActions .btn {
+    padding: 0 10px;
+  }
+  .sidebar {
+    padding: 17px;
+  }
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .overview .feature {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px;
+  }
+  .overview .feature small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .overview .feature > strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    align-self: center;
+    max-width: 36vw;
+  }
+  .overview .metric {
+    padding: 15px;
+  }
+  .overview .metricTitle {
+    font-size: 13px;
+  }
+  .overview .metricTitle > svg {
+    display: block;
+  }
+  .metricTitle {
+    font-size: 12px;
+  }
+  .tableTop {
+    gap: 12px;
+  }
+  .tableTop .inlineControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .channelRow {
+    grid-template-columns: minmax(98px, 1fr) 0.62fr 0.8fr 14px;
+    gap: 8px;
+    padding-inline: 13px;
+  }
+  .tableMode .channelRow > :nth-child(5) {
+    display: none;
+  }
+  .channelName {
+    gap: 7px;
+  }
+  .mark {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+  }
+  .chartMode .channelRow {
+    grid-template-columns: minmax(101px, 1fr) minmax(32px, 1.1fr) minmax(63px, 0.65fr) 14px;
+  }
+  .mobileMargin {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 460;
+  }
+  .tableFoot,
+  .insight {
+    font-size: 12px;
+    padding: 13px;
+  }
+  .assurances {
+    font-size: 12px;
+  }
+  .breakdown {
+    padding: 16px;
+  }
+  .example,
+  .method,
+  .sourceList article,
+  .developerGrid article,
+  .uploadPanel {
+    padding: 17px;
+  }
+  .exampleNumbers {
+    font-size: 14px;
+  }
+  .exampleNumbers svg {
+    width: 12px;
+  }
+  .exampleData {
+    padding: 14px;
+  }
+  .exampleData .between {
+    font-size: 12px;
+  }
+  .marginBars > div {
+    gap: 8px;
+  }
+  .skuRow {
+    grid-template-columns: minmax(78px, 1.2fr) repeat(3, minmax(0, 1fr)) 13px;
+    gap: 5px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .skuRow small.status {
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+  .skuRow > svg {
+    width: 13px;
+  }
+  .skuRow.columnLabels {
+    font-size: 10px;
+  }
+  .between {
+    flex-wrap: wrap;
+  }
+  .reportHead h2 {
+    font-size: 16px;
+  }
+  .reportActions .btn {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .impactStats .metric > strong {
+    font-size: 21px;
+  }
+  .impactStats .metricTitle {
+    gap: 5px;
+  }
+  .impactStats .metricTitle svg {
+    width: 14px;
+  }
+  footer.wrap {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 440px) {
+  .overview .metricTitle > svg,
+  .impactStats .metricTitle > svg {
+    display: none;
+  }
+  .overview .feature .metricTitle > svg {
+    display: block;
+  }
+  .overview .metricTitle {
+    font-size: 12px;
+  }
+
+  .mobileResult .block {
+    font-size: 12px;
+  }
+
+  .fileStack:before,
+  .fileStack:after,
+  .fileStack {
+    width: 50px;
+    height: 60px;
+  }
+  .uploadPanel h2 {
+    font-size: 16px;
+  }
+  .uploadPanel h2 svg {
+    display: none;
+  }
+  .exampleNumbers {
+    gap: 10px;
+  }
+  .impactStats .metric small {
+    font-size: 11px;
+  }
+  .developerGrid .rule code {
+    font-size: 12px;
+  }
+}
+@media (max-width: 368px) {
+  .github {
+    display: none;
+  }
+  .pageActions {
+    flex-wrap: wrap;
+  }
+  .pageActions .btn {
+    font-size: 12px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .pair {
+    gap: 11px 8px;
+  }
+  .pair label {
+    font-size: 12px;
+  }
+  .skuRow {
+    font-size: 11px;
+  }
+  .skuRow.columnLabels {
+    font-size: 10px;
+  }
+  .channelRow {
+    gap: 5px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .channelRow.columnLabels {
+    font-size: 10px;
+  }
+  .channelName {
+    gap: 6px;
+  }
+  .metric,
+  .overview .metric {
+    padding: 12px;
+  }
+  .overview .metricTitle,
+  .impactStats .metricTitle {
+    font-size: 11px;
+  }
+  .overview .feature .metricTitle > svg {
+    display: none;
+  }
+  .overview .metric > strong {
+    font-size: 20px;
+  }
+  .overview .metric small {
+    font-size: 11px;
+  }
+  .tableTop {
+    padding-inline: 10px;
+  }
+  .sort select {
+    font-size: 12px;
+  }
+  .btn.small {
+    padding: 0 8px;
+  }
+  .viewToggle button {
+    width: 28px;
+  }
+}

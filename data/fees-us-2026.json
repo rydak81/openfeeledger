@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "datasetVersion": "2026.12.18",
-  "generatedAt": "2026-12-18T16:30:00.000Z",
+  "datasetVersion": "2026.12.21",
+  "generatedAt": "2026-12-21T16:13:26.012Z",
   "currency": "USD",
   "region": "US",
   "compliance": {
@@ -101,7 +101,7 @@
               "pct": 17
             }
           ],
-          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 17% over $20."
+          "note": "5% at $15 or less; 10% from $15.01–$20; 17% over $20."
         },
         {
           "slug": "consumer-electronics",
@@ -186,7 +186,7 @@
       "rightsStatus": "confirmed",
       "basis": "official_published",
       "sourceUrl": "https://marketplace.walmart.com/pricing/",
-      "verifiedAt": "2026-11-20",
+      "verifiedAt": "2026-12-21",
       "feeName": "Referral fee",
       "feeBaseIncludesShipping": true,
       "accountFeeMonthly": 0,
@@ -260,7 +260,7 @@
               "pct": 15
             }
           ],
-          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 15% over $20."
+          "note": "5% at $15 or less; 10% from $15.01–$20; 15% over $20."
         },
         {
           "slug": "consumer-electronics",
@@ -295,8 +295,18 @@
           "comparableKey": "furniture",
           "referralPct": 15,
           "minFee": null,
-          "tierMode": "flat",
-          "tiers": null
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 200,
+              "pct": 15
+            },
+            {
+              "upTo": null,
+              "pct": 10
+            }
+          ],
+          "note": "15% on the first $200, then 10% on the remainder."
         },
         {
           "slug": "toys-games",
@@ -322,17 +332,9 @@
           "comparableKey": "collectibles",
           "referralPct": 8,
           "minFee": null,
-          "tierMode": "marginal",
-          "tiers": [
-            {
-              "upTo": 2500,
-              "pct": 8
-            },
-            {
-              "upTo": null,
-              "pct": 2.35
-            }
-          ]
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Approved sellers only. Public base rate. Specific collectibles contracts may differ above $2,500."
         }
       ]
     },
@@ -343,7 +345,7 @@
       "rightsStatus": "confirmed",
       "basis": "official_published",
       "sourceUrl": "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-21",
       "feeName": "Commission",
       "feeBaseIncludesShipping": true,
       "accountFeeMonthly": 0,
@@ -431,7 +433,7 @@
           "minFee": null,
           "tierMode": "flat",
           "tiers": null,
-          "note": "Confirmed flat 6% in 12/01/2026 TikTok Shop Academy table."
+          "note": "Base rate only. Confirm eligibility for the temporary high-value promotion separately."
         },
         {
           "slug": "pre-owned",
@@ -442,7 +444,45 @@
           "tierMode": "flat",
           "tiers": null
         }
-      ]
+      ],
+      "highValuePromotion": {
+        "start": "2026-10-30",
+        "end": "2026-12-31",
+        "timeZone": "GMT-8",
+        "excessPct": 2.9,
+        "groups": [
+          {
+            "key": "new-trading-cards",
+            "category": "collectibles",
+            "threshold": 3000,
+            "label": "New trading cards or sports collectibles"
+          },
+          {
+            "key": "coins",
+            "category": "collectibles",
+            "threshold": 1500,
+            "label": "Eligible collectible coins"
+          },
+          {
+            "key": "new-electronics",
+            "category": "electronics",
+            "threshold": 3000,
+            "label": "New electronics"
+          },
+          {
+            "key": "toys",
+            "category": "toys",
+            "threshold": 3000,
+            "label": "Eligible toys and hobbies"
+          },
+          {
+            "key": "pre-owned-cards",
+            "category": "pre-owned",
+            "threshold": 4500,
+            "label": "Pre-owned trading cards"
+          }
+        ]
+      }
     },
     {
       "slug": "ebay",
@@ -662,7 +702,7 @@
         {
           "slug": "jewelry",
           "label": "Jewelry",
-          "comparableKey": "beauty",
+          "comparableKey": "jewelry",
           "referralPct": 6.5,
           "minFee": null,
           "tierMode": "flat",

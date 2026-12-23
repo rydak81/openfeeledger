@@ -20,8 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@shared/fee-engine/*": ["../../packages/fee-engine/src/*"],
-      "@shared/mcp-server/*": ["../../packages/mcp-server/src/*"]
+      "@shared/fee-engine/*": ["./vendor/packages/fee-engine/src/*"],
+      "@shared/mcp-server/*": ["./vendor/packages/mcp-server/src/*"]
     },
     "allowImportingTsExtensions": true
   },

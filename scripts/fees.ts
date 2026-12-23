@@ -1,4 +1,5 @@
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import type { FeeDataset } from "../packages/fee-engine/src/engine.ts";
 import { channels, marginQuery } from "../packages/fee-engine/src/inputs.ts";
 import { deepStrictEqual, ok } from "node:assert";
@@ -48,6 +49,24 @@ if (process.argv.includes("--write")) {
   );
   copyFileSync("data/fees-us-2026.json", "apps/web/src/lib/fees-us-2026.json");
   copyFileSync("data/changelog.json", "apps/web/src/lib/changelog.json");
+  const vendorFiles = [
+    "packages/fee-engine/src/catalog.ts",
+    "packages/fee-engine/src/dataset.ts",
+    "packages/fee-engine/src/engine.ts",
+    "packages/fee-engine/src/impact.ts",
+    "packages/fee-engine/src/index.ts",
+    "packages/fee-engine/src/inputs.ts",
+    "packages/fee-engine/src/money.ts",
+    "packages/fee-engine/src/observation-schema.ts",
+    "packages/mcp-server/src/http.ts",
+    "packages/mcp-server/src/tools.ts",
+    "data/fees-us-2026.json",
+  ];
+  for (const file of vendorFiles) {
+    const dest = "apps/web/vendor/" + file;
+    mkdirSync(dirname(dest), { recursive: true });
+    copyFileSync(file, dest);
+  }
 }
 deepStrictEqual(parse(readFileSync(path, "utf8")), fees, "Regenerate YAML with npm run data:generate");
 deepStrictEqual(
@@ -60,3 +79,26 @@ deepStrictEqual(
   JSON.parse(readFileSync("data/changelog.json", "utf8")),
   "Regenerate the web changelog copy with npm run data:generate",
 );
+deepStrictEqual(
+  JSON.parse(readFileSync("apps/web/vendor/data/fees-us-2026.json", "utf8")),
+  fees,
+  "Regenerate the vendored web dataset with npm run data:generate",
+);
+for (const file of [
+  "packages/fee-engine/src/catalog.ts",
+  "packages/fee-engine/src/dataset.ts",
+  "packages/fee-engine/src/engine.ts",
+  "packages/fee-engine/src/impact.ts",
+  "packages/fee-engine/src/index.ts",
+  "packages/fee-engine/src/inputs.ts",
+  "packages/fee-engine/src/money.ts",
+  "packages/fee-engine/src/observation-schema.ts",
+  "packages/mcp-server/src/http.ts",
+  "packages/mcp-server/src/tools.ts",
+]) {
+  deepStrictEqual(
+    readFileSync("apps/web/vendor/" + file, "utf8"),
+    readFileSync(file, "utf8"),
+    "Regenerate vendored " + file + " with npm run data:generate",
+  );
+}

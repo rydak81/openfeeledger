@@ -63,7 +63,7 @@ if (process.argv.includes("--write")) {
     "data/fees-us-2026.json",
   ];
   for (const file of vendorFiles) {
-    const dest = "apps/web/vendor/" + file;
+    const dest = "apps/web/src/shared/" + file;
     mkdirSync(dirname(dest), { recursive: true });
     copyFileSync(file, dest);
   }
@@ -80,9 +80,9 @@ deepStrictEqual(
   "Regenerate the web changelog copy with npm run data:generate",
 );
 deepStrictEqual(
-  JSON.parse(readFileSync("apps/web/vendor/data/fees-us-2026.json", "utf8")),
+  JSON.parse(readFileSync("apps/web/src/shared/data/fees-us-2026.json", "utf8")),
   fees,
-  "Regenerate the vendored web dataset with npm run data:generate",
+  "Regenerate the shared web dataset with npm run data:generate",
 );
 for (const file of [
   "packages/fee-engine/src/catalog.ts",
@@ -97,8 +97,8 @@ for (const file of [
   "packages/mcp-server/src/tools.ts",
 ]) {
   deepStrictEqual(
-    readFileSync("apps/web/vendor/" + file, "utf8"),
+    readFileSync("apps/web/src/shared/" + file, "utf8"),
     readFileSync(file, "utf8"),
-    "Regenerate vendored " + file + " with npm run data:generate",
+    "Regenerate shared " + file + " with npm run data:generate",
   );
 }

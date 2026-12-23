@@ -72,8 +72,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span>OpenFeeLedger · Open Commerce Intelligence</span>
           <div>
             <Link href="/sources">Methodology</Link>
+            <Link href="/changelog">Changelog</Link>
             <a href={repo + "/blob/main/LICENSE"}>Apache 2.0</a>
-            <a href="https://marketplacebeta.com/fees">MarketplaceBeta</a>
+            <a href="https://marketplacebeta.com">MarketplaceBeta</a>
+            <a href="https://openmakerledger.apps.grok.bot">OpenMakerLedger</a>
           </div>
         </footer>
       </body>

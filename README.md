@@ -31,7 +31,7 @@ The analyzer deducts the rounded referral charge, costs and fulfillment from the
 
 ![Calculator with per-channel contribution and fee comparison](screenshots/calculator.png)
 
-Open [the calculator](http://localhost:3000) and enter one order. Switch between the table and [chart view](screenshots/chart.png) to compare contribution, margin or fees. Hover over an order split or focus a row with the keyboard to inspect its dollar amounts. Expand a channel to override costs, see source dates, solve for a target price and inspect the matching MCP arguments. Use **Channel settings** to choose a Shopify plan, allocate the monthly subscription, price an external gateway, set Etsy Offsite Ads or confirm an eligible TikTok promotion. The [methodology page](http://localhost:3000/sources) lists sources and assumptions.
+Open [the calculator](http://localhost:3000) and enter one order. Switch between the table and [chart view](screenshots/chart.png) to compare contribution, margin or fees. Hover over an order split or focus a row with the keyboard to inspect its dollar amounts. Expand a channel to override costs, see source dates, solve for a target price and inspect the matching MCP arguments. Use **Channel settings** to choose a Shopify plan, allocate the monthly subscription, price an external gateway, set Etsy Offsite Ads or confirm an eligible TikTok promotion. The [methodology page](http://localhost:3000/sources) lists sources and assumptions. The [changelog](http://localhost:3000/changelog) records dated verification notes.
 
 - Revenue includes buyer-paid shipping and excludes sales tax. Buyer tax affects eBay fees and applicable Etsy and Shopify processing charges. The estimator assumes a single unit per order. Individual marketplace discounts and exceptions can affect actual charges.
 - Dollar amounts use cents, rates use hundredths of a percentage point and each modeled charge rounds half up. The order calculator requotes tiers for target prices. A general category substitution in a comparison is flagged where a channel uses category-specific fees.
@@ -98,7 +98,7 @@ Every published rate is taken from the marketplace's own fee page and stored wit
 
 | Marketplace | Official source | Verified |
 | --- | --- | --- |
-| Amazon US | [sell.amazon.com/pricing](https://sell.amazon.com/pricing) | 2026-11-12 |
+| Amazon US | [sell.amazon.com/pricing](https://sell.amazon.com/pricing) | 2026-12-23 |
 | Walmart Marketplace US | [marketplace.walmart.com/pricing](https://marketplace.walmart.com/pricing/) | 2026-12-21 |
 | TikTok Shop US | [TikTok Shop seller fee schedule](https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en) | 2026-12-21 |
 | eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-11-20 |

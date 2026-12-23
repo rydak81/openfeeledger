@@ -94,12 +94,19 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  for (const path of ["/sources", "/developers"]) {
+  for (const path of ["/sources", "/changelog", "/developers"]) {
     await page.setViewportSize({ width: 360, height: 844 });
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   }
+  await page.goto("/changelog", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Fee changelog" })).toBeVisible();
+  await expect(page.getByText("Verified unchanged", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Amazon selling plans and referral fees/ })).toHaveAttribute(
+    "href",
+    "https://sell.amazon.com/pricing",
+  );
 });
 test("Chart and table share live assumptions, the metric selector and unknown costs", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });

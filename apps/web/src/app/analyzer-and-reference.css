@@ -437,6 +437,67 @@
 .sourceList summary + .rule {
   margin-top: 12px;
 }
+.changelogList {
+  display: grid;
+  gap: var(--gap);
+}
+.changelogList article {
+  padding: clamp(22px, 2vw, 30px);
+}
+.changelogList h2 {
+  font-size: 19px;
+  margin-top: 4px;
+}
+.changelogList p,
+.changelogList li {
+  line-height: 1.65;
+  color: var(--muted);
+}
+.changelogList p {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.changelogMeta {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: var(--action) !important;
+  font-weight: 600;
+}
+.changelogStatus {
+  flex-shrink: 0;
+  border: 1px solid #c9d8f5;
+  background: #f5f8fd;
+  color: var(--action);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.changelogList details {
+  margin-top: 16px;
+}
+.changelogList summary {
+  color: var(--action);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+}
+.changelogList .methodBody a,
+.methodBody .textLink {
+  display: inline-flex;
+}
+.changelogList ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.changelogSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
 .developerGrid h2:not(:first-child) {
   margin-top: 30px;
 }

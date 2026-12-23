@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "datasetVersion": "2026.12.21",
-  "generatedAt": "2026-12-21T16:13:26.012Z",
+  "datasetVersion": "2026.12.23",
+  "generatedAt": "2026-12-23T06:15:00.000Z",
   "currency": "USD",
   "region": "US",
   "compliance": {
@@ -17,7 +17,7 @@
       "rightsStatus": "confirmed",
       "basis": "official_published",
       "sourceUrl": "https://sell.amazon.com/pricing",
-      "verifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-23",
       "feeName": "Referral fee",
       "feeBaseIncludesShipping": true,
       "accountFeeMonthly": 39.99,
@@ -31,7 +31,7 @@
       "fulfillmentProgram": "FBA",
       "fulfillmentFeeDefault": null,
       "fulfillmentFeeState": "unavailable",
-      "fulfillmentFeeNote": "SKU-specific by size tier and weight; must be user-supplied or fetched via SP-API (never defaulted to 0).",
+      "fulfillmentFeeNote": "SKU-specific by size tier and weight. As of April 17, 2026, a 3.5% fuel and logistics-related surcharge applies to US FBA fulfillment fees. Must be user-supplied (never defaulted to 0). Official page: https://sellercentral.amazon.com/help/hub/reference/external/GPDC3KPYAGDTVDJP",
       "categories": [
         {
           "slug": "everything-else",
@@ -101,7 +101,7 @@
               "pct": 17
             }
           ],
-          "note": "5% at $15 or less; 10% from $15.01–$20; 17% over $20."
+          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 17% over $20."
         },
         {
           "slug": "consumer-electronics",
@@ -166,7 +166,8 @@
           "referralPct": 15,
           "minFee": 0.3,
           "tierMode": "flat",
-          "tiers": null
+          "tiers": null,
+          "note": "15%, except 22% for veterinary diets."
         },
         {
           "slug": "amazon-device-accessories",
@@ -260,7 +261,7 @@
               "pct": 15
             }
           ],
-          "note": "5% at $15 or less; 10% from $15.01–$20; 15% over $20."
+          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 15% over $20."
         },
         {
           "slug": "consumer-electronics",

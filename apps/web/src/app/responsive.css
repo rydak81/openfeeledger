@@ -197,7 +197,8 @@
   .uploadPanel,
   .method,
   .sourceList article,
-  .developerGrid article {
+  .developerGrid article,
+  .changelogList article {
     padding: 19px;
   }
   .example {

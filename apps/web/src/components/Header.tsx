@@ -15,6 +15,7 @@ import {
   Newspaper,
   Layers,
   Check,
+  ScrollText,
 } from "lucide-react";
 import { repo } from "@/lib/site";
 import BrandGlyph from "./BrandGlyph";
@@ -23,6 +24,7 @@ const pages = [
   { url: "/", label: "Fee calculator", icon: Calculator },
   { url: "/amazon-2027", label: "Amazon 2027", icon: ChartNoAxesCombined },
   { url: "/sources", label: "Fee sources", icon: BookOpen },
+  { url: "/changelog", label: "Changelog", icon: ScrollText },
   { url: "/developers", label: "Developers", icon: SquareTerminal },
 ];
 

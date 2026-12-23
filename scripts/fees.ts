@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import type { FeeDataset } from "../packages/fee-engine/src/engine.ts";
 import { channels, marginQuery } from "../packages/fee-engine/src/inputs.ts";
 import { deepStrictEqual, ok } from "node:assert";
@@ -41,9 +41,22 @@ for (const m of marketplaces) {
   }
 }
 const path = "data/fees-us-2026.yaml";
-if (process.argv.includes("--write"))
+if (process.argv.includes("--write")) {
   writeFileSync(
     path,
     "# Generated from fees-us-2026.json by npm run data:generate\n" + stringify(fees, { lineWidth: 0 }),
   );
+  copyFileSync("data/fees-us-2026.json", "apps/web/src/lib/fees-us-2026.json");
+  copyFileSync("data/changelog.json", "apps/web/src/lib/changelog.json");
+}
 deepStrictEqual(parse(readFileSync(path, "utf8")), fees, "Regenerate YAML with npm run data:generate");
+deepStrictEqual(
+  JSON.parse(readFileSync("apps/web/src/lib/fees-us-2026.json", "utf8")),
+  fees,
+  "Regenerate the web dataset copy with npm run data:generate",
+);
+deepStrictEqual(
+  JSON.parse(readFileSync("apps/web/src/lib/changelog.json", "utf8")),
+  JSON.parse(readFileSync("data/changelog.json", "utf8")),
+  "Regenerate the web changelog copy with npm run data:generate",
+);

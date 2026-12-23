@@ -1,0 +1,53 @@
+{
+  "entries": [
+    {
+      "id": "2026-12-23-amazon-us",
+      "date": "2026-12-23",
+      "marketplace": "amazon",
+      "marketplaceName": "Amazon US",
+      "title": "Amazon US 2026 fee verification",
+      "status": "verified-unchanged",
+      "summary": "Modeled 2026 US rates were verified unchanged against official Amazon pages. Referral fees, selling-plan charges, and the $0.30 minimum still match the published schedule. FBA fulfillment and monthly storage remain unknown in the calculator because they vary by SKU, size, season, and account.",
+      "previousVerifiedAt": "2026-11-12",
+      "verifiedAt": "2026-12-23",
+      "changes": [],
+      "findings": [
+        "Professional selling plan remains $39.99 per month. Individual plan remains $0.99 per item sold.",
+        "Everything Else, Home and Kitchen, Lawn and Garden, Toys and Games, and Pet Products remain 15% with a $0.30 minimum. Pet Products remain 22% for veterinary diets.",
+        "Beauty, Health and Personal Care remains 8% at $10.00 or less and 15% above $10.00.",
+        "Clothing and Accessories remains 5% at $15.00 or less, 10% from $15.01 to $20.00, and 17% above $20.00.",
+        "Consumer Electronics remains 8%. Electronics Accessories remains 15% on the portion up to $100.00 and 8% above that.",
+        "Furniture remains 15% on the portion up to $200.00 and 10% above that. Amazon Device Accessories remains 45%.",
+        "FBA fulfillment fees still vary by category, size tier, and shipping weight. A 3.5% fuel and logistics-related surcharge has applied to US FBA fulfillment fees since April 17, 2026. The dataset keeps the default fulfillment fee null.",
+        "Monthly inventory storage fees still vary by cubic feet, size tier, season, and storage utilization. Those charges are not modeled as a default and stay unknown.",
+        "Amazon has announced 2027 US referral, FBA, and storage updates. Most of those changes take effect on January 15, 2027 or February 1, 2027, so they were not applied to the 2026 tables."
+      ],
+      "sources": [
+        {
+          "label": "Amazon selling plans and referral fees",
+          "url": "https://sell.amazon.com/pricing"
+        },
+        {
+          "label": "Selling on Amazon fee schedule",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200336920"
+        },
+        {
+          "label": "Referral fees",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/GTG4BAWSY39Z98Z3"
+        },
+        {
+          "label": "FBA fulfillment fee",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/GPDC3KPYAGDTVDJP"
+        },
+        {
+          "label": "Monthly inventory storage fees",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/G3EDYEF6KUCFQTNM"
+        },
+        {
+          "label": "2027 US referral and FBA fee update",
+          "url": "https://sellingpartners.aboutamazon.com/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027"
+        }
+      ]
+    }
+  ]
+}

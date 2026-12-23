@@ -1,1 +1,776 @@
-../../../../data/fees-us-2026.json
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "2026.12.23",
+  "generatedAt": "2026-12-23T06:15:00.000Z",
+  "currency": "USD",
+  "region": "US",
+  "compliance": {
+    "nullPolicy": "never-convert-null-to-zero",
+    "publication": "open",
+    "notes": "Unknown or unconfirmed costs stay null and must never be coerced to 0. Fulfillment fees that vary by SKU remain null until a seller supplies them."
+  },
+  "marketplaces": [
+    {
+      "slug": "amazon",
+      "name": "Amazon US",
+      "shortName": "Amazon",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://sell.amazon.com/pricing",
+      "verifiedAt": "2026-12-23",
+      "feeName": "Referral fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 39.99,
+      "accountFeeNote": "Professional selling plan ($0.99/item on Individual plan).",
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": null,
+      "paymentProcessingPct": null,
+      "paymentProcessingFlat": null,
+      "paymentProcessingNote": "Bundled into referral fee.",
+      "fulfillmentProgram": "FBA",
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "SKU-specific by size tier and weight. As of April 17, 2026, a 3.5% fuel and logistics-related surcharge applies to US FBA fulfillment fees. Must be user-supplied (never defaulted to 0). Official page: https://sellercentral.amazon.com/help/hub/reference/external/GPDC3KPYAGDTVDJP",
+      "categories": [
+        {
+          "slug": "everything-else",
+          "label": "Everything Else / General",
+          "comparableKey": "general",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Standard 15% referral fee with $0.30 minimum."
+        },
+        {
+          "slug": "home-garden",
+          "label": "Home & Garden",
+          "comparableKey": "home",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "kitchen",
+          "label": "Kitchen",
+          "comparableKey": "kitchen",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "beauty",
+          "label": "Beauty",
+          "comparableKey": "beauty",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "whole",
+          "tiers": [
+            {
+              "upTo": 10,
+              "pct": 8
+            },
+            {
+              "upTo": null,
+              "pct": 15
+            }
+          ],
+          "note": "8% on items $10 or less; 15% on whole price above $10."
+        },
+        {
+          "slug": "clothing-accessories",
+          "label": "Clothing & Accessories",
+          "comparableKey": "apparel",
+          "referralPct": 17,
+          "minFee": 0.3,
+          "tierMode": "whole",
+          "tiers": [
+            {
+              "upTo": 15,
+              "pct": 5
+            },
+            {
+              "upTo": 20,
+              "pct": 10
+            },
+            {
+              "upTo": null,
+              "pct": 17
+            }
+          ],
+          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 17% over $20."
+        },
+        {
+          "slug": "consumer-electronics",
+          "label": "Consumer Electronics",
+          "comparableKey": "electronics",
+          "referralPct": 8,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "electronics-accessories",
+          "label": "Electronics Accessories",
+          "comparableKey": "electronics-accessories",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 100,
+              "pct": 15
+            },
+            {
+              "upTo": null,
+              "pct": 8
+            }
+          ],
+          "note": "15% on first $100, then 8% above."
+        },
+        {
+          "slug": "furniture",
+          "label": "Furniture",
+          "comparableKey": "furniture",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 200,
+              "pct": 15
+            },
+            {
+              "upTo": null,
+              "pct": 10
+            }
+          ],
+          "note": "15% on first $200, then 10% above."
+        },
+        {
+          "slug": "toys-games",
+          "label": "Toys & Games",
+          "comparableKey": "toys",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "pet-supplies",
+          "label": "Pet Supplies",
+          "comparableKey": "pets",
+          "referralPct": 15,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "15%, except 22% for veterinary diets."
+        },
+        {
+          "slug": "amazon-device-accessories",
+          "label": "Amazon Device Accessories",
+          "comparableKey": "device-accessories",
+          "referralPct": 45,
+          "minFee": 0.3,
+          "tierMode": "flat",
+          "tiers": null
+        }
+      ]
+    },
+    {
+      "slug": "walmart",
+      "name": "Walmart Marketplace US",
+      "shortName": "Walmart",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://marketplace.walmart.com/pricing/",
+      "verifiedAt": "2026-12-21",
+      "feeName": "Referral fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 0,
+      "accountFeeNote": "No monthly subscription or setup fee.",
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": null,
+      "paymentProcessingPct": null,
+      "paymentProcessingFlat": null,
+      "paymentProcessingNote": "Bundled into referral fee.",
+      "fulfillmentProgram": "WFS",
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "WFS fulfillment and storage fees vary by weight/dimensions; must be supplied (never defaulted to 0).",
+      "categories": [
+        {
+          "slug": "home-garden",
+          "label": "Home & Garden",
+          "comparableKey": "general",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "kitchen",
+          "label": "Kitchen",
+          "comparableKey": "kitchen",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "beauty",
+          "label": "Beauty",
+          "comparableKey": "beauty",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "whole",
+          "tiers": [
+            {
+              "upTo": 10,
+              "pct": 8
+            },
+            {
+              "upTo": null,
+              "pct": 15
+            }
+          ],
+          "note": "8% at $10 or less; 15% over $10."
+        },
+        {
+          "slug": "apparel-accessories",
+          "label": "Apparel & Accessories",
+          "comparableKey": "apparel",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "whole",
+          "tiers": [
+            {
+              "upTo": 15,
+              "pct": 5
+            },
+            {
+              "upTo": 20,
+              "pct": 10
+            },
+            {
+              "upTo": null,
+              "pct": 15
+            }
+          ],
+          "note": "5% at $15 or less; 10% from $15.01\u2013$20; 15% over $20."
+        },
+        {
+          "slug": "consumer-electronics",
+          "label": "Consumer Electronics",
+          "comparableKey": "electronics",
+          "referralPct": 8,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "electronics-accessories",
+          "label": "Electronics Accessories",
+          "comparableKey": "electronics-accessories",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 100,
+              "pct": 15
+            },
+            {
+              "upTo": null,
+              "pct": 8
+            }
+          ]
+        },
+        {
+          "slug": "indoor-outdoor-furniture",
+          "label": "Furniture",
+          "comparableKey": "furniture",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 200,
+              "pct": 15
+            },
+            {
+              "upTo": null,
+              "pct": 10
+            }
+          ],
+          "note": "15% on the first $200, then 10% on the remainder."
+        },
+        {
+          "slug": "toys-games",
+          "label": "Toys & Games",
+          "comparableKey": "toys",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "pet-supplies",
+          "label": "Pet Supplies",
+          "comparableKey": "pets",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "collectibles",
+          "label": "Collectibles (Approved Sellers)",
+          "comparableKey": "collectibles",
+          "referralPct": 8,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Approved sellers only. Public base rate. Specific collectibles contracts may differ above $2,500."
+        }
+      ]
+    },
+    {
+      "slug": "tiktok-shop",
+      "name": "TikTok Shop US",
+      "shortName": "TikTok Shop",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
+      "verifiedAt": "2026-12-21",
+      "feeName": "Commission",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 0,
+      "accountFeeNote": "No monthly subscription fee.",
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": null,
+      "paymentProcessingPct": null,
+      "paymentProcessingFlat": null,
+      "paymentProcessingNote": "Payment processing bundled into referral commission.",
+      "fulfillmentProgram": "FBT",
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "Fulfilled by TikTok (FBT) or merchant shipping varies by parcel; never defaulted to 0.",
+      "categories": [
+        {
+          "slug": "home-supplies",
+          "label": "Home Supplies / General",
+          "comparableKey": "general",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Published 12/01/2026 US referral table lists 6% for standard categories."
+        },
+        {
+          "slug": "kitchenware",
+          "label": "Kitchenware",
+          "comparableKey": "kitchen",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "beauty-personal-care",
+          "label": "Beauty & Personal Care",
+          "comparableKey": "beauty",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "apparel-accessories",
+          "label": "Apparel & Accessories",
+          "comparableKey": "apparel",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "consumer-electronics",
+          "label": "Consumer Electronics",
+          "comparableKey": "electronics",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "toys-hobbies",
+          "label": "Toys & Hobbies",
+          "comparableKey": "toys",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "pet-supplies",
+          "label": "Pet Supplies",
+          "comparableKey": "pets",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "collectibles",
+          "label": "Collectibles",
+          "comparableKey": "collectibles",
+          "referralPct": 6,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Base rate only. Confirm eligibility for the temporary high-value promotion separately."
+        },
+        {
+          "slug": "pre-owned",
+          "label": "Pre-Owned",
+          "comparableKey": "pre-owned",
+          "referralPct": 5,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        }
+      ],
+      "highValuePromotion": {
+        "start": "2026-10-30",
+        "end": "2026-12-31",
+        "timeZone": "GMT-8",
+        "excessPct": 2.9,
+        "groups": [
+          {
+            "key": "new-trading-cards",
+            "category": "collectibles",
+            "threshold": 3000,
+            "label": "New trading cards or sports collectibles"
+          },
+          {
+            "key": "coins",
+            "category": "collectibles",
+            "threshold": 1500,
+            "label": "Eligible collectible coins"
+          },
+          {
+            "key": "new-electronics",
+            "category": "electronics",
+            "threshold": 3000,
+            "label": "New electronics"
+          },
+          {
+            "key": "toys",
+            "category": "toys",
+            "threshold": 3000,
+            "label": "Eligible toys and hobbies"
+          },
+          {
+            "key": "pre-owned-cards",
+            "category": "pre-owned",
+            "threshold": 4500,
+            "label": "Pre-owned trading cards"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ebay",
+      "name": "eBay US",
+      "shortName": "eBay",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+      "verifiedAt": "2026-11-20",
+      "feeName": "Final value fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 0,
+      "accountFeeNote": "No Store required (250 zero-insertion listings/month); Store subscriptions optional.",
+      "perOrderFee": 0.4,
+      "smallOrderFee": {
+        "upTo": 10,
+        "amount": 0.3
+      },
+      "listingFee": null,
+      "paymentProcessingPct": null,
+      "paymentProcessingFlat": null,
+      "paymentProcessingNote": "Managed Payments bundled into final value fee + per-order fee ($0.30 <= $10, $0.40 > $10).",
+      "fulfillmentProgram": null,
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "Seller-fulfilled shipping cost must be supplied by seller (never defaulted to 0).",
+      "categories": [
+        {
+          "slug": "most-categories",
+          "label": "Most Categories",
+          "comparableKey": "general",
+          "referralPct": 13.6,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 13.6
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ],
+          "note": "13.6% up to $7,500, then 2.35% above."
+        },
+        {
+          "slug": "clothing-shoes-accessories",
+          "label": "Clothing, Shoes & Accessories",
+          "comparableKey": "apparel",
+          "referralPct": 13.6,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 13.6
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ]
+        },
+        {
+          "slug": "computers-tablets",
+          "label": "Computers & Electronics",
+          "comparableKey": "electronics",
+          "referralPct": 13.6,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 13.6
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ]
+        },
+        {
+          "slug": "books-movies-music",
+          "label": "Books, Movies & Music",
+          "comparableKey": "books",
+          "referralPct": 15.3,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 15.3
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ]
+        },
+        {
+          "slug": "trading-cards",
+          "label": "Trading Cards (No/Starter Store)",
+          "comparableKey": "collectibles",
+          "referralPct": 13.25,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 13.25
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ]
+        },
+        {
+          "slug": "guitars-basses",
+          "label": "Guitars & Basses",
+          "comparableKey": "guitars",
+          "referralPct": 6.7,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 7500,
+              "pct": 6.7
+            },
+            {
+              "upTo": null,
+              "pct": 2.35
+            }
+          ]
+        },
+        {
+          "slug": "watches",
+          "label": "Watches, Parts & Accessories",
+          "comparableKey": "watches",
+          "referralPct": 15,
+          "minFee": null,
+          "tierMode": "marginal",
+          "tiers": [
+            {
+              "upTo": 1000,
+              "pct": 15
+            },
+            {
+              "upTo": 7500,
+              "pct": 6.5
+            },
+            {
+              "upTo": null,
+              "pct": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "etsy",
+      "name": "Etsy US",
+      "shortName": "Etsy",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+      "verifiedAt": "2026-11-16",
+      "feeName": "Transaction fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 0,
+      "accountFeeNote": "No monthly subscription on Standard plan.",
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": 0.2,
+      "paymentProcessingPct": 3,
+      "paymentProcessingFlat": 0.25,
+      "paymentProcessingNote": "Etsy Payments US: 3.0% + $0.25 (source: help.etsy.com/hc/en-us/articles/115015628847). Optional/mandatory Offsite Ads: 15% (<$10k/yr) or 12% (>=$10k/yr), capped at $100/order.",
+      "offsiteAds": {
+        "under10kPct": 15,
+        "over10kPct": 12,
+        "capUsd": 100
+      },
+      "fulfillmentProgram": null,
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "Seller-fulfilled shipping cost must be supplied by seller (never defaulted to 0).",
+      "categories": [
+        {
+          "slug": "all-categories",
+          "label": "All Categories (Handmade / Craft / Vintage)",
+          "comparableKey": "general",
+          "referralPct": 6.5,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "Flat 6.5% transaction fee on item + shipping + gift wrap."
+        },
+        {
+          "slug": "home-living",
+          "label": "Home & Living",
+          "comparableKey": "home",
+          "referralPct": 6.5,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "clothing",
+          "label": "Clothing",
+          "comparableKey": "apparel",
+          "referralPct": 6.5,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        },
+        {
+          "slug": "jewelry",
+          "label": "Jewelry",
+          "comparableKey": "jewelry",
+          "referralPct": 6.5,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null
+        }
+      ]
+    },
+    {
+      "slug": "shopify",
+      "name": "Shopify US",
+      "shortName": "Shopify",
+      "rightsStatus": "confirmed",
+      "basis": "official_published",
+      "sourceUrl": "https://www.shopify.com/pricing",
+      "verifiedAt": "2026-12-18",
+      "feeName": "Storefront / Gateway fee",
+      "feeBaseIncludesShipping": true,
+      "accountFeeMonthly": 39,
+      "accountFeeNote": "Basic plan $39/mo monthly ($29/mo billed yearly). Grow $105/mo ($89/mo yearly). Advanced $399/mo ($359/mo yearly).",
+      "perOrderFee": null,
+      "smallOrderFee": null,
+      "listingFee": null,
+      "paymentProcessingPct": 2.9,
+      "paymentProcessingFlat": 0.3,
+      "paymentProcessingNote": "Shopify Payments US online card rates: Basic 2.9% + $0.30, Grow 2.7% + $0.30, Advanced 2.5% + $0.30. Third-party payment provider surcharge: 2.0% Basic, 1.0% Grow, 0.6% Advanced.",
+      "plans": {
+        "basic": {
+          "label": "Basic",
+          "monthlyUsd": 39,
+          "annualMonthlyUsd": 29,
+          "cardPct": 2.9,
+          "cardFlat": 0.3,
+          "thirdPartyPct": 2
+        },
+        "grow": {
+          "label": "Grow",
+          "monthlyUsd": 105,
+          "annualMonthlyUsd": 89,
+          "cardPct": 2.7,
+          "cardFlat": 0.3,
+          "thirdPartyPct": 1
+        },
+        "advanced": {
+          "label": "Advanced",
+          "monthlyUsd": 399,
+          "annualMonthlyUsd": 359,
+          "cardPct": 2.5,
+          "cardFlat": 0.3,
+          "thirdPartyPct": 0.6
+        }
+      },
+      "fulfillmentProgram": null,
+      "fulfillmentFeeDefault": null,
+      "fulfillmentFeeState": "unavailable",
+      "fulfillmentFeeNote": "Merchant or 3PL fulfillment cost must be supplied by seller (never defaulted to 0).",
+      "categories": [
+        {
+          "slug": "all-products",
+          "label": "All Products (Direct Storefront)",
+          "comparableKey": "general",
+          "referralPct": 0,
+          "minFee": null,
+          "tierMode": "flat",
+          "tiers": null,
+          "note": "0% marketplace referral fee; merchant pays plan subscription + Shopify Payments card rate + customer acquisition."
+        }
+      ]
+    }
+  ]
+}

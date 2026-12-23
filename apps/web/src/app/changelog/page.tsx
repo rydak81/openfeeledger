@@ -1,6 +1,6 @@
 import { canonical } from "@/lib/site";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import changelog from "../../../../../data/changelog.json";
+import changelog from "@/lib/changelog.json";
 
 export const metadata = {
   ...canonical("/changelog"),

@@ -814,6 +814,11 @@ export default function FeeCalculatorClient() {
           Fee data · {DATASET.datasetVersion}
           <ChevronRight size={14} />
         </Link>
+        <Link href="/compare/amazon-vs-tiktok-shop-25">
+          <ArrowLeftRight />
+          Amazon vs TikTok on $25
+          <ChevronRight size={14} />
+        </Link>
       </div>
     </>
   );

@@ -94,7 +94,7 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  for (const path of ["/sources", "/changelog", "/developers"]) {
+  for (const path of ["/sources", "/changelog", "/developers", "/compare/amazon-vs-tiktok-shop-25"]) {
     await page.setViewportSize({ width: 360, height: 844 });
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toBeVisible();
@@ -107,6 +107,11 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     "href",
     "https://sell.amazon.com/pricing",
   );
+  await page.goto("/compare/amazon-vs-tiktok-shop-25", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: /Amazon US vs TikTok Shop US Seller Fees/ })).toBeVisible();
+  await expect(page.getByText("Executive summary")).toBeVisible();
+  await expect(page.getByText("Not modeled").first()).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });
 test("Chart and table share live assumptions, the metric selector and unknown costs", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });

@@ -39,7 +39,7 @@ const common = {
     .optional()
     .describe("Include the selected monthly plan apportioned across this many orders"),
   tiktokPromotion: z
-    .enum(["new-trading-cards", "coins", "new-electronics", "toys", "pre-owned-cards"])
+    .enum(["new-trading-cards", "coins", "new-electronics", "toys", "pre-owned-cards", "jewelry"])
     .optional()
     .describe("Only for seller-confirmed eligible product groups"),
   saleDate: z.iso

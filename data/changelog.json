@@ -1,6 +1,58 @@
 {
   "entries": [
     {
+      "id": "2026-12-25-jewelry",
+      "date": "2026-12-25",
+      "marketplace": "all",
+      "marketplaceName": "US marketplaces",
+      "title": "Jewelry category coverage across US marketplaces",
+      "status": "updated",
+      "summary": "Jewelry now has a native comparable category on Amazon US, Walmart Marketplace US, eBay US, and TikTok Shop US. Etsy already published a flat 6.5% transaction fee for jewelry. Shopify has no category-specific selling fee, so jewelry comparisons still use its plan and payment rates. Unknown fulfillment costs stay null.",
+      "previousVerifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-25",
+      "changes": [
+        "Amazon US Jewelry is 20% on the portion of the total sales price up to $250.00 and 5% on any portion greater than $250.00, with a $0.30 minimum. The tiers are marginal.",
+        "Walmart Marketplace US Jewelry and Precious Metals is 20% on the portion up to $250 and 5% on the portion greater than $250. The published schedule does not list a minimum fee, so the minimum stays null. The tiers are marginal.",
+        "eBay US Jewelry & Watches, except Watches, Parts & Accessories, is 15% if the total amount of the sale is $5,000 or less and 9% if it is over $5,000. The matched rate applies to the whole sale. Watches keep their separate marginal schedule.",
+        "TikTok Shop US models Jewelry at the published 6% rate used for Costume Jewelry & Accessories and most Jewelry Accessories & Derivatives rows. Diamond, Gold, Jade, Platinum/Carat Gold, and Ruby/Sapphire/Emerald are published at 5% and are noted rather than blended into one rate. Eligible Jewelry Accessories & Derivatives can use 2.9% above $4,500 from 2026-10-30 through 2026-12-31 when the seller confirms that group and fee date.",
+        "Etsy US Jewelry remains the published 6.5% transaction fee. The official fee page does not set a separate jewelry rate."
+      ],
+      "findings": [
+        "Amazon sell.amazon.com/pricing and the Seller Central referral fee table both list Jewelry at 20% on the portion up to $250.00 and 5% above that, with a $0.30 minimum.",
+        "Walmart Marketplace pricing lists Jewelry and Precious Metals at 20% on the portion up to $250 and 5% on the portion greater than $250.",
+        "eBay US selling fees list Jewelry & Watches, except Watches, Parts & Accessories, at 15% when the sale is $5,000 or less and 9% when the sale is over $5,000, plus the standard per-order fee.",
+        "TikTok Shop US referral fees, updated 12/01/2026, list Costume Jewelry & Accessories at 6% and split Jewelry Accessories & Derivatives between 5% and 6% by material. The high-value promotion lists Jewelry at a $4,500 threshold.",
+        "Etsy charges a 6.5% transaction fee on the order amount, including shipping and gift wrap, and does not publish a jewelry-specific transaction rate.",
+        "Shopify US pricing is plan and payment based. No jewelry referral schedule was added."
+      ],
+      "sources": [
+        {
+          "label": "Amazon selling plans and referral fees",
+          "url": "https://sell.amazon.com/pricing"
+        },
+        {
+          "label": "Amazon referral fees",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/GTG4BAWSY39Z98Z3"
+        },
+        {
+          "label": "Walmart Marketplace pricing",
+          "url": "https://marketplace.walmart.com/pricing/"
+        },
+        {
+          "label": "eBay US selling fees",
+          "url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"
+        },
+        {
+          "label": "TikTok Shop US referral fees by category",
+          "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+        },
+        {
+          "label": "Etsy fees and taxes",
+          "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-amazon-us",
       "date": "2026-12-23",
       "marketplace": "amazon",

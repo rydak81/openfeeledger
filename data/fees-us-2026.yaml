@@ -1,7 +1,7 @@
 # Generated from fees-us-2026.json by npm run data:generate
 schemaVersion: 1.0.0
-datasetVersion: 2026.12.23
-generatedAt: 2026-12-23T06:15:00.000Z
+datasetVersion: 2026.12.25
+generatedAt: 2026-12-25T06:20:00.000Z
 currency: USD
 region: US
 compliance:
@@ -15,7 +15,7 @@ marketplaces:
     rightsStatus: confirmed
     basis: official_published
     sourceUrl: https://sell.amazon.com/pricing
-    verifiedAt: 2026-12-23
+    verifiedAt: 2026-12-25
     feeName: Referral fee
     feeBaseIncludesShipping: true
     accountFeeMonthly: 39.99
@@ -132,13 +132,25 @@ marketplaces:
         minFee: 0.3
         tierMode: flat
         tiers: null
+      - slug: jewelry
+        label: Jewelry
+        comparableKey: jewelry
+        referralPct: 20
+        minFee: 0.3
+        tierMode: marginal
+        tiers:
+          - upTo: 250
+            pct: 20
+          - upTo: null
+            pct: 5
+        note: 20% on the portion up to $250.00, and 5% on any portion greater than $250.00.
   - slug: walmart
     name: Walmart Marketplace US
     shortName: Walmart
     rightsStatus: confirmed
     basis: official_published
     sourceUrl: https://marketplace.walmart.com/pricing/
-    verifiedAt: 2026-12-21
+    verifiedAt: 2026-12-25
     feeName: Referral fee
     feeBaseIncludesShipping: true
     accountFeeMonthly: 0
@@ -246,13 +258,25 @@ marketplaces:
         tierMode: flat
         tiers: null
         note: Approved sellers only. Public base rate. Specific collectibles contracts may differ above $2,500.
+      - slug: jewelry-precious-metals
+        label: Jewelry and Precious Metals
+        comparableKey: jewelry
+        referralPct: 20
+        minFee: null
+        tierMode: marginal
+        tiers:
+          - upTo: 250
+            pct: 20
+          - upTo: null
+            pct: 5
+        note: 20% on the portion up to $250, and 5% on the portion greater than $250. The published schedule does not list a minimum referral fee.
   - slug: tiktok-shop
     name: TikTok Shop US
     shortName: TikTok Shop
     rightsStatus: confirmed
     basis: official_published
     sourceUrl: https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en
-    verifiedAt: 2026-12-21
+    verifiedAt: 2026-12-25
     feeName: Commission
     feeBaseIncludesShipping: true
     accountFeeMonthly: 0
@@ -333,6 +357,14 @@ marketplaces:
         minFee: null
         tierMode: flat
         tiers: null
+      - slug: jewelry
+        label: Jewelry
+        comparableKey: jewelry
+        referralPct: 6
+        minFee: null
+        tierMode: flat
+        tiers: null
+        note: Costume Jewelry & Accessories and most Jewelry Accessories & Derivatives rows are 6%. Diamond, Gold, Jade, Platinum/Carat Gold, and Ruby/Sapphire/Emerald are published at 5%. Eligible Jewelry Accessories & Derivatives may use the high-value promotion above $4,500 through 2026-12-31.
     highValuePromotion:
       start: 2026-10-30
       end: 2026-12-31
@@ -359,13 +391,17 @@ marketplaces:
           category: pre-owned
           threshold: 4500
           label: Pre-owned trading cards
+        - key: jewelry
+          category: jewelry
+          threshold: 4500
+          label: Eligible jewelry
   - slug: ebay
     name: eBay US
     shortName: eBay
     rightsStatus: confirmed
     basis: official_published
     sourceUrl: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822
-    verifiedAt: 2026-11-20
+    verifiedAt: 2026-12-25
     feeName: Final value fee
     feeBaseIncludesShipping: true
     accountFeeMonthly: 0
@@ -463,13 +499,25 @@ marketplaces:
             pct: 6.5
           - upTo: null
             pct: 3
+      - slug: jewelry
+        label: Jewelry & Watches (except Watches)
+        comparableKey: jewelry
+        referralPct: 15
+        minFee: null
+        tierMode: whole
+        tiers:
+          - upTo: 5000
+            pct: 15
+          - upTo: null
+            pct: 9
+        note: 15% if the total amount of the sale is $5,000 or less; 9% if the total amount of the sale is over $5,000. Watches, Parts & Accessories use the separate watches schedule.
   - slug: etsy
     name: Etsy US
     shortName: Etsy
     rightsStatus: confirmed
     basis: official_published
     sourceUrl: https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy
-    verifiedAt: 2026-11-16
+    verifiedAt: 2026-12-25
     feeName: Transaction fee
     feeBaseIncludesShipping: true
     accountFeeMonthly: 0

@@ -74,6 +74,22 @@ export default function Developers() {
             Expand a channel on the calculator to see the matching request. All money is in USD. Enter 20 for
             20%.
           </p>
+          <p>
+            Jewelry comparison example: call <code>compare_marketplaces</code> with{" "}
+            <code>{`{"category":"jewelry","salePrice":400}`}</code>. Amazon US and Walmart US use the
+            published marginal jewelry schedule, so the referral fee is $57.50 before other costs.
+          </p>
+          <p>
+            Related tools:{" "}
+            <a className="textLink" href="https://marketplacebeta.com" target="_blank" rel="noreferrer">
+              MarketplaceBeta
+            </a>{" "}
+            and{" "}
+            <a className="textLink" href="https://openmakerledger.apps.grok.bot" target="_blank" rel="noreferrer">
+              OpenMakerLedger
+            </a>
+            .
+          </p>
         </article>
       </div>
     </>

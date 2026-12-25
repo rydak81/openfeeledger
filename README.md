@@ -83,6 +83,14 @@ Example tool arguments for the [Walmart furniture schedule](https://marketplace.
 {"marketplace":"walmart","category":"furniture","salePrice":500,"cogs":220,"fulfillmentCost":42,"adSpend":0}
 ```
 
+Jewelry uses the `jewelry` comparable key. At $400, Amazon US and Walmart US each charge a $57.50 referral fee under the published marginal schedule. Compare channels with:
+
+```json
+{"category":"jewelry","salePrice":400}
+```
+
+Related maker costing lives on [OpenMakerLedger](https://openmakerledger.apps.grok.bot) ([repository](https://github.com/rydak81/openmakerledger)). Marketplace research context is on [MarketplaceBeta](https://marketplacebeta.com).
+
 **MCP v2 migration.** Read `structuredContent` or the equivalent JSON text. Comparison results now live under `results`. Unknown arguments, unsupported categories, negative amounts and numeric strings are rejected. Check `isError`, `warnings`, `unconfirmedFields` and `approximateCategory` before recommending any change. Discovery and ping use the official MCP SDK.
 
 **Privacy.** Website calculations and file parsing run in the browser. They do not call MCP, save catalog contents to storage or send seller inputs to a server. Using MCP separately sends tool arguments to the selected server and results to the client. An assistant may share those results with its provider, including when using stdio. Never include credentials, account exports or unnecessary identifiers.
@@ -98,11 +106,11 @@ Every published rate is taken from the marketplace's own fee page and stored wit
 
 | Marketplace | Official source | Verified |
 | --- | --- | --- |
-| Amazon US | [sell.amazon.com/pricing](https://sell.amazon.com/pricing) | 2026-12-23 |
-| Walmart Marketplace US | [marketplace.walmart.com/pricing](https://marketplace.walmart.com/pricing/) | 2026-12-21 |
-| TikTok Shop US | [TikTok Shop seller fee schedule](https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en) | 2026-12-21 |
-| eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-11-20 |
-| Etsy US | [Etsy fees and taxes](https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy) | 2026-11-16 |
+| Amazon US | [sell.amazon.com/pricing](https://sell.amazon.com/pricing) | 2026-12-25 |
+| Walmart Marketplace US | [marketplace.walmart.com/pricing](https://marketplace.walmart.com/pricing/) | 2026-12-25 |
+| TikTok Shop US | [TikTok Shop seller fee schedule](https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en) | 2026-12-25 |
+| eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-12-25 |
+| Etsy US | [Etsy fees and taxes](https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy) | 2026-12-25 |
 | Shopify US | [shopify.com/pricing](https://www.shopify.com/pricing) | 2026-12-18 |
 
 If a marketplace page and this dataset disagree, the marketplace page wins. Please open a fee-change issue with the official URL and the date you checked it.

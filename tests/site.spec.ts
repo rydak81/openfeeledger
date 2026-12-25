@@ -102,11 +102,16 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   }
   await page.goto("/changelog", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Fee changelog" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jewelry category coverage across US marketplaces" })).toBeVisible();
   await expect(page.getByText("Verified unchanged", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Amazon selling plans and referral fees/ })).toHaveAttribute(
-    "href",
-    "https://sell.amazon.com/pricing",
-  );
+  await expect(
+    page.getByRole("link", { name: /Amazon selling plans and referral fees/ }).first(),
+  ).toHaveAttribute("href", "https://sell.amazon.com/pricing");
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByLabel("Item price").fill("400");
+  await page.getByLabel("Product category").selectOption("jewelry");
+  await expect(page.locator("button.channelRow").filter({ hasText: "Amazon" })).toContainText("$57.50");
+  await expect(page.locator("button.channelRow").filter({ hasText: "Walmart" })).toContainText("$57.50");
   await page.goto("/compare/amazon-vs-tiktok-shop-25", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: /Amazon US vs TikTok Shop US Seller Fees/ })).toBeVisible();
   await expect(page.getByText("Executive summary")).toBeVisible();

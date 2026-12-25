@@ -49,6 +49,31 @@ test("Official client negotiates stdio, pings, discovers and calls all five tool
     25.39,
   );
   assert.equal((await call("analyze_fee_changes", { rows: sample })).summary.monthlyChange, -121.25);
+  const jewelryFees = await call("get_fees", { category: "jewelry" });
+  assert.deepEqual(
+    jewelryFees.marketplaces.map((m: { slug: string }) => m.slug).sort(),
+    ["amazon", "ebay", "etsy", "tiktok-shop", "walmart"],
+  );
+  assert.ok(
+    jewelryFees.marketplaces.every(
+      (m: { categories: { comparableKey: string }[] }) =>
+        m.categories.length === 1 && m.categories[0].comparableKey === "jewelry",
+    ),
+  );
+  for (const salePrice of [100, 400]) {
+    const jewelry = await call("compare_marketplaces", { category: "jewelry", salePrice });
+    assert.equal(jewelry.results.length, 6);
+    for (const slug of ["amazon", "walmart", "ebay", "tiktok-shop", "etsy"]) {
+      const row = jewelry.results.find((r: { marketplace: string }) => r.marketplace === slug);
+      assert.equal(row.approximateCategory, false, slug + " jewelry at $" + salePrice);
+    }
+    const amazon = jewelry.results.find((r: { marketplace: string }) => r.marketplace === "amazon");
+    const walmart = jewelry.results.find((r: { marketplace: string }) => r.marketplace === "walmart");
+    const ebay = jewelry.results.find((r: { marketplace: string }) => r.marketplace === "ebay");
+    assert.equal(amazon.referralFee, salePrice === 100 ? 20 : 57.5);
+    assert.equal(walmart.referralFee, salePrice === 100 ? 20 : 57.5);
+    assert.equal(ebay.referralFee, salePrice === 100 ? 15 : 60);
+  }
   for (const args of [
     { ...order, cogs: -2 },
     { ...order, cogs: "10" },

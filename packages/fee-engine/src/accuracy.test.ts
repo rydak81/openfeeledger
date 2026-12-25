@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DATASET } from "./dataset.ts";
-import { calculateMargin, compareMarketplaces, targetPrice, type MarginInput } from "./engine.ts";
+import { calculateMargin, compareMarketplaces, getFees, targetPrice, type MarginInput } from "./engine.ts";
 const order = { marketplace: "amazon", salePrice: 25, cogs: 10, fulfillmentCost: 5.5, adSpend: 1 } as const;
 const quote = (change: Partial<MarginInput>) => calculateMargin(DATASET, { ...order, ...change });
 
@@ -88,6 +88,47 @@ test("TikTok high-value promotion requires confirmation, date and category align
     assert.equal(quote({ ...item, saleDate }).referralFee, 209);
   for (const saleDate of ["2026-10-29", "2027-01-01"])
     assert.equal(quote({ ...item, saleDate }).referralFee, 240);
+});
+test("Jewelry uses verified marketplace schedules at $100 and above tier thresholds", () => {
+  const fees = getFees(DATASET, { category: "jewelry" });
+  assert.deepEqual(
+    fees.marketplaces.map((m) => m.slug).sort(),
+    ["amazon", "ebay", "etsy", "tiktok-shop", "walmart"],
+  );
+  const cases = [
+    ["amazon", 100, 20],
+    ["amazon", 400, 57.5],
+    ["walmart", 100, 20],
+    ["walmart", 400, 57.5],
+    ["ebay", 100, 15],
+    ["ebay", 400, 60],
+    ["tiktok-shop", 100, 6],
+    ["tiktok-shop", 400, 24],
+    ["etsy", 100, 6.5],
+    ["etsy", 400, 26],
+  ] as const;
+  for (const [marketplace, salePrice, referralFee] of cases) {
+    const row = calculateMargin(DATASET, { marketplace, category: "jewelry", salePrice });
+    assert.equal(row.referralFee, referralFee, marketplace + " jewelry at $" + salePrice);
+    assert.equal(row.approximateCategory, false);
+  }
+  assert.equal(
+    calculateMargin(DATASET, { marketplace: "ebay", category: "jewelry", salePrice: 5000 }).referralFee,
+    750,
+  );
+  assert.equal(
+    calculateMargin(DATASET, { marketplace: "ebay", category: "jewelry", salePrice: 5000.01 }).referralFee,
+    450,
+  );
+  const compared = compareMarketplaces(DATASET, { category: "jewelry", salePrice: 100 });
+  for (const slug of ["amazon", "walmart", "ebay", "tiktok-shop", "etsy"]) {
+    assert.equal(compared.find((row) => row.marketplace === slug)?.approximateCategory, false);
+  }
+  const high = compareMarketplaces(DATASET, { category: "jewelry", salePrice: 400 });
+  assert.equal(high.find((row) => row.marketplace === "amazon")?.referralFee, 57.5);
+  assert.equal(high.find((row) => row.marketplace === "walmart")?.referralFee, 57.5);
+  assert.equal(high.find((row) => row.marketplace === "ebay")?.referralFee, 60);
+  assert.equal(high.find((row) => row.marketplace === "tiktok-shop")?.approximateCategory, false);
 });
 test("Channel overrides are isolated and missing category matches are flagged", () => {
   const rows = compareMarketplaces(DATASET, {

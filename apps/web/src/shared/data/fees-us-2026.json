@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "datasetVersion": "2026.12.25",
-  "generatedAt": "2026-12-25T06:20:00.000Z",
+  "datasetVersion": "2026.12.26",
+  "generatedAt": "2026-12-26T06:20:00.000Z",
   "currency": "USD",
   "region": "US",
   "compliance": {
@@ -546,7 +546,7 @@
       "rightsStatus": "confirmed",
       "basis": "official_published",
       "sourceUrl": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "feeName": "Final value fee",
       "feeBaseIncludesShipping": true,
       "accountFeeMonthly": 0,

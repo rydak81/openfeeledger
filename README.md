@@ -109,7 +109,7 @@ Every published rate is taken from the marketplace's own fee page and stored wit
 | Amazon US | [sell.amazon.com/pricing](https://sell.amazon.com/pricing) | 2026-12-25 |
 | Walmart Marketplace US | [marketplace.walmart.com/pricing](https://marketplace.walmart.com/pricing/) | 2026-12-25 |
 | TikTok Shop US | [TikTok Shop seller fee schedule](https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en) | 2026-12-25 |
-| eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-12-25 |
+| eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-12-26 |
 | Etsy US | [Etsy fees and taxes](https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy) | 2026-12-25 |
 | Shopify US | [shopify.com/pricing](https://www.shopify.com/pricing) | 2026-12-18 |
 

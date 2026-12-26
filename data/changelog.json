@@ -1,6 +1,38 @@
 {
   "entries": [
     {
+      "id": "2026-12-26-ebay-us",
+      "date": "2026-12-26",
+      "marketplace": "ebay",
+      "marketplaceName": "eBay US",
+      "title": "eBay US 2026 fee verification",
+      "status": "verified-unchanged",
+      "summary": "Modeled eBay US rates for sellers without a Store were verified unchanged against official eBay pages. Final value fees, the per-order fee, category tiers, and the fee calculation basis still match the published no-Store schedule. Store subscriptions remain optional and are not the default calculator schedule. Insertion fees after the monthly zero-insertion allowance, and seller-fulfilled shipping, stay unmodeled.",
+      "previousVerifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
+      "changes": [],
+      "findings": [
+        "Sellers without a Store still receive up to 250 zero insertion fee listings per month. After that allowance, the published insertion fee for most categories is $0.35. The dataset keeps the default listing fee null because it depends on the monthly allowance.",
+        "The final value fee is still a percentage of the total amount of the sale plus a per-order fee of $0.30 for orders of $10.00 or less and $0.40 for orders over $10.00.",
+        "The total amount of the sale still includes the item price, handling, shipping collected from the buyer, and sales tax, with the published shipping exceptions.",
+        "Most categories remain 13.6% on the total amount of the sale up to $7,500 and 2.35% on the portion over $7,500.",
+        "Books, Movies, and Music remain 15.3% up to $7,500 and 2.35% above that. Select collectibles and trading cards remain 13.25% up to $7,500 and 2.35% above that. Guitars and Basses remain 6.7% up to $7,500 and 2.35% above that.",
+        "Jewelry and Watches, except Watches, Parts and Accessories, remains 15% if the sale is $5,000 or less and 9% if the sale is over $5,000. Watches, Parts and Accessories remain 15% up to $1,000, 6.5% on the portion over $1,000 up to $7,500, and 3% above $7,500.",
+        "Store selling fees were checked separately. Starter Store final value fees match the no-Store category rates, while Basic, Premium, Anchor, and Enterprise Stores use lower published rates and monthly subscription fees. Those Store schedules are not the default modeled rates.",
+        "Optional listing upgrades, international fees, dispute fees, Below Standard surcharges, and seller-fulfilled shipping remain outside the default estimate."
+      ],
+      "sources": [
+        {
+          "label": "eBay US selling fees",
+          "url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"
+        },
+        {
+          "label": "eBay US Store selling fees",
+          "url": "https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809"
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-jewelry",
       "date": "2026-12-25",
       "marketplace": "all",

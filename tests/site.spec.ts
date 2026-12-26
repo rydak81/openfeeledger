@@ -102,8 +102,13 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   }
   await page.goto("/changelog", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Fee changelog" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "eBay US 2026 fee verification" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jewelry category coverage across US marketplaces" })).toBeVisible();
-  await expect(page.getByText("Verified unchanged", { exact: true })).toBeVisible();
+  await expect(page.getByText("Verified unchanged", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /eBay US selling fees/ }).first()).toHaveAttribute(
+    "href",
+    "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+  );
   await expect(
     page.getByRole("link", { name: /Amazon selling plans and referral fees/ }).first(),
   ).toHaveAttribute("href", "https://sell.amazon.com/pricing");

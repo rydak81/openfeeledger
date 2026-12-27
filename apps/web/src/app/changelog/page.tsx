@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { canonical } from "@/lib/site";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import changelog from "@/lib/changelog.json";
@@ -71,7 +72,11 @@ export default function ChangelogPage() {
         <h2>Related tools</h2>
         <div className="methodBody">
           <p>
-            Marketplace research and fee context live on{" "}
+            Jewelry fee examples are on the{" "}
+            <Link className="textLink" href="/guides/jewelry-seller-fees-2026">
+              jewelry seller fee guide
+            </Link>
+            . Marketplace research and fee context live on{" "}
             <a className="textLink" href="https://marketplacebeta.com" target="_blank" rel="noreferrer">
               MarketplaceBeta
             </a>

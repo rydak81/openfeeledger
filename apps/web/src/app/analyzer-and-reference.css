@@ -542,6 +542,11 @@
   font-weight: 600;
   background: #f5f8fd;
 }
+.jewelryGuide .compareTable td:nth-child(3) {
+  white-space: normal;
+  min-width: 220px;
+  max-width: 320px;
+}
 .developerGrid h2:not(:first-child) {
   margin-top: 30px;
 }

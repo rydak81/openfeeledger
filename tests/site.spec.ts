@@ -94,7 +94,7 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  for (const path of ["/sources", "/changelog", "/developers", "/compare/amazon-vs-tiktok-shop-25"]) {
+  for (const path of ["/sources", "/changelog", "/developers", "/guides", "/guides/jewelry-seller-fees-2026", "/compare/amazon-vs-tiktok-shop-25"]) {
     await page.setViewportSize({ width: 360, height: 844 });
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toBeVisible();
@@ -122,6 +122,17 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   await expect(page.getByText("Executive summary")).toBeVisible();
   await expect(page.getByText("Not modeled").first()).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  await page.goto("/guides/jewelry-seller-fees-2026", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { level: 1, name: /How much do marketplaces charge to sell jewelry/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Jewelry fees on a $400.00 sale" })).toBeVisible();
+  await expect(page.locator("table").nth(2)).toContainText("$57.50");
+  await expect(page.locator("table").nth(2)).toContainText("$60.40");
+  await expect(page.getByText("Not published").first()).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  await expect(page.locator("#main").getByRole("link", { name: "MarketplaceBeta" })).toHaveAttribute(
+    "href",
+    "https://marketplacebeta.com",
+  );
 });
 test("Chart and table share live assumptions, the metric selector and unknown costs", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });

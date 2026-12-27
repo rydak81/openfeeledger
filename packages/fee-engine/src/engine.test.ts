@@ -66,6 +66,32 @@ test("Amazon US flat 15%, whole-tier Clothing, and marginal Furniture fees", () 
   assert.equal(minFee.referralFee, 0.3);
 });
 
+test("Jewelry quotes at $50, $250, and $400 use the verified category schedules", () => {
+  const cases = [
+    ["amazon", "jewelry", 50, 10, 10],
+    ["amazon", "jewelry", 250, 50, 50],
+    ["amazon", "jewelry", 400, 57.5, 57.5],
+    ["walmart", "jewelry-precious-metals", 400, 57.5, 57.5],
+    ["ebay", "jewelry", 400, 60, 60.4],
+    ["tiktok-shop", "jewelry", 400, 24, 24],
+    ["etsy", "jewelry", 400, 26, 38.45],
+  ] as const;
+  for (const [marketplace, category, salePrice, referralFee, totalMarketplaceFees] of cases) {
+    const row = calculateMargin(dataset, {
+      marketplace,
+      category,
+      salePrice,
+      cogs: null,
+      fulfillmentCost: null,
+      adSpend: null,
+    });
+    assert.equal(row.referralFee, referralFee);
+    assert.equal(row.totalMarketplaceFees, totalMarketplaceFees);
+    assert.equal(row.netProfit, null);
+    assert.equal(row.approximateCategory, false);
+  }
+});
+
 test("eBay US per-order threshold ($0.30 <= $10, $0.40 > $10) and marginal tiers", () => {
   const small = calculateMargin(dataset, { marketplace: "ebay", category: "most-categories", salePrice: 10 });
   assert.equal(small.perOrderFee, 0.3);

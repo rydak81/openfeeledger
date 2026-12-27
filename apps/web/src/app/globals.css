@@ -181,6 +181,7 @@ summary,
   font-weight: 500;
   color: #bac8e1;
   gap: 9px;
+  white-space: nowrap;
 }
 .siteHeader nav a:hover,
 .siteHeader nav a[aria-current] {

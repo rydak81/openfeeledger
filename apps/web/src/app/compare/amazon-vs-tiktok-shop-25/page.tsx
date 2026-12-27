@@ -337,7 +337,8 @@ export default function CompareAmazonTikTokPage() {
       <section className="panel compareBlock">
         <h2>Related tools</h2>
         <p>
-          Recalculate another price in the <Link href="/">interactive calculator</Link>. Marketplace research
+          Recalculate another price in the <Link href="/">interactive calculator</Link>. Jewelry fees are on
+          the <Link href="/guides/jewelry-seller-fees-2026">jewelry seller fee guide</Link>. Marketplace research
           lives on{" "}
           <a className="textLink" href="https://marketplacebeta.com" target="_blank" rel="noreferrer">
             MarketplaceBeta

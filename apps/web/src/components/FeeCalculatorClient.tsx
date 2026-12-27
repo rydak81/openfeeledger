@@ -820,6 +820,11 @@ export default function FeeCalculatorClient() {
           Amazon vs TikTok on $25
           <ChevronRight size={14} />
         </Link>
+        <Link href="/guides/jewelry-seller-fees-2026">
+          <ArrowLeftRight />
+          Jewelry seller fees
+          <ChevronRight size={14} />
+        </Link>
       </div>
     </>
   );

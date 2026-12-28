@@ -1,6 +1,58 @@
 {
   "entries": [
     {
+      "id": "2026-12-28-watches",
+      "date": "2026-12-28",
+      "marketplace": "all",
+      "marketplaceName": "US marketplaces",
+      "title": "Watches category coverage across US marketplaces",
+      "status": "updated",
+      "summary": "Watches now has a native comparable category on Amazon US, Walmart Marketplace US, and TikTok Shop US. eBay US already published a watches schedule, and that schedule was rechecked unchanged. Etsy uses its published 6.5% transaction fee for watches because the official fee page does not set a separate watches rate. Shopify has no category-specific selling fee. Unknown fulfillment costs stay null.",
+      "previousVerifiedAt": "2026-12-26",
+      "verifiedAt": "2026-12-28",
+      "changes": [
+        "Amazon US Watches is 16% on the portion of the total sales price up to $1,500.00 and 3% on any portion greater than $1,500.00, with a $0.30 minimum. The tiers are marginal.",
+        "Walmart Marketplace US Watches is 15% on the portion up to $1,500 and 3% on the portion greater than $1,500. The published schedule does not list a minimum fee, so the minimum stays null. The tiers are marginal.",
+        "TikTok Shop US Fashion Watches & Accessories is 6%. Pre-owned watches remain 5% under the existing pre-owned category. Eligible new watches can use 2.9% above $3,000, and eligible pre-owned watches can use 2.9% above $4,500, from 2026-10-30 through 2026-12-31 when the seller confirms that group and fee date.",
+        "eBay US Watches, Parts & Accessories remains 15% up to $1,000, 6.5% on the portion over $1,000 up to $7,500, and 3% above $7,500.",
+        "Etsy US watches use the published 6.5% transaction fee. The official fee page does not set a separate watches rate."
+      ],
+      "findings": [
+        "Amazon sell.amazon.com/pricing and the Seller Central referral fee table both list Watches at 16% on the portion up to $1,500.00 and 3% above that, with a $0.30 minimum. The official example charges $1.28 on an $8.00 watch, $240.00 on a $1,500.00 watch, and $405.00 on a $7,000.00 watch.",
+        "Walmart Marketplace pricing lists Watches at 15% on the portion up to $1,500 and 3% on the portion greater than $1,500.",
+        "TikTok Shop US referral fees, updated 12/01/2026, list Fashion Watches & Accessories at 6% and Pre-Owned Watches at 5%.",
+        "eBay US selling fees still list Watches, Parts & Accessories at 15% up to $1,000, 6.5% on the portion over $1,000 up to $7,500, and 3% over $7,500.",
+        "Etsy charges a 6.5% transaction fee on the order amount and does not publish a watches-specific transaction rate.",
+        "Shopify US pricing is plan and payment based. No watches referral schedule was added."
+      ],
+      "sources": [
+        {
+          "label": "Amazon selling plans and referral fees",
+          "url": "https://sell.amazon.com/pricing"
+        },
+        {
+          "label": "Amazon referral fees",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/GTG4BAWSY39Z98Z3"
+        },
+        {
+          "label": "Walmart Marketplace pricing",
+          "url": "https://marketplace.walmart.com/pricing/"
+        },
+        {
+          "label": "TikTok Shop US referral fees by category",
+          "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+        },
+        {
+          "label": "eBay US selling fees",
+          "url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822"
+        },
+        {
+          "label": "Etsy fees and taxes",
+          "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+        }
+      ]
+    },
+    {
       "id": "2026-12-26-ebay-us",
       "date": "2026-12-26",
       "marketplace": "ebay",

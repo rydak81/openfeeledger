@@ -80,6 +80,11 @@ export default function Developers() {
             published marginal jewelry schedule, so the referral fee is $57.50 before other costs.
           </p>
           <p>
+            Watches comparison example: call <code>compare_marketplaces</code> with{" "}
+            <code>{`{"category":"watches","salePrice":2000}`}</code>. Amazon US uses the published marginal
+            watches schedule, so the referral fee is $255.00 before other costs.
+          </p>
+          <p>
             Related tools:{" "}
             <a className="textLink" href="https://marketplacebeta.com" target="_blank" rel="noreferrer">
               MarketplaceBeta

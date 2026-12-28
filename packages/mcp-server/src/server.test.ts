@@ -74,6 +74,13 @@ test("Official client negotiates stdio, pings, discovers and calls all five tool
     assert.equal(walmart.referralFee, salePrice === 100 ? 20 : 57.5);
     assert.equal(ebay.referralFee, salePrice === 100 ? 15 : 60);
   }
+  const watches = await call("compare_marketplaces", { category: "watches", salePrice: 2000 });
+  for (const slug of ["amazon", "walmart", "ebay", "tiktok-shop", "etsy"]) {
+    const row = watches.results.find((r: { marketplace: string }) => r.marketplace === slug);
+    assert.equal(row.approximateCategory, false, slug + " watches");
+  }
+  assert.equal(watches.results.find((r: { marketplace: string }) => r.marketplace === "amazon").referralFee, 255);
+  assert.equal(watches.results.find((r: { marketplace: string }) => r.marketplace === "walmart").referralFee, 240);
   for (const args of [
     { ...order, cogs: -2 },
     { ...order, cogs: "10" },

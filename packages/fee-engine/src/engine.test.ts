@@ -66,6 +66,34 @@ test("Amazon US flat 15%, whole-tier Clothing, and marginal Furniture fees", () 
   assert.equal(minFee.referralFee, 0.3);
 });
 
+test("Watches use verified marketplace schedules, including the Amazon worked examples", () => {
+  const fees = getFees(dataset, { category: "watches" });
+  assert.deepEqual(
+    fees.marketplaces.map((m) => m.slug).sort(),
+    ["amazon", "ebay", "etsy", "tiktok-shop", "walmart"],
+  );
+  const cases = [
+    ["amazon", 8, 1.28],
+    ["amazon", 1500, 240],
+    ["amazon", 7000, 405],
+    ["walmart", 1500, 225],
+    ["walmart", 2000, 240],
+    ["ebay", 1000, 150],
+    ["tiktok-shop", 400, 24],
+    ["etsy", 400, 26],
+  ] as const;
+  for (const [marketplace, salePrice, referralFee] of cases) {
+    const row = calculateMargin(dataset, { marketplace, category: "watches", salePrice });
+    assert.equal(row.referralFee, referralFee, marketplace + " watches at $" + salePrice);
+    assert.equal(row.approximateCategory, false);
+  }
+  const compared = compareMarketplaces(dataset, { category: "watches", salePrice: 2000 });
+  assert.equal(compared.find((row) => row.marketplace === "amazon")?.referralFee, 255);
+  assert.equal(compared.find((row) => row.marketplace === "walmart")?.referralFee, 240);
+  assert.equal(compared.find((row) => row.marketplace === "ebay")?.approximateCategory, false);
+  assert.equal(compared.find((row) => row.marketplace === "shopify")?.approximateCategory, false);
+});
+
 test("Jewelry quotes at $50, $250, and $400 use the verified category schedules", () => {
   const cases = [
     ["amazon", "jewelry", 50, 10, 10],

@@ -46,6 +46,7 @@ const categories = {
   pets: "Pet supplies",
   "pre-owned": "Pre-owned",
   jewelry: "Jewelry",
+  watches: "Watches",
 };
 const presets = [
   { label: "Home goods", price: "39.99", cost: "8.50", shipping: "5.25", category: "general" },

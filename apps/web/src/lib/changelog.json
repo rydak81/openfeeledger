@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "id": "2026-12-29-etsy-us",
+      "date": "2026-12-29",
+      "marketplace": "etsy",
+      "marketplaceName": "Etsy US",
+      "title": "Etsy US 2026 fee verification",
+      "status": "verified-unchanged",
+      "summary": "Modeled Etsy US rates were verified unchanged against official Etsy fee pages. The listing fee, 6.5% transaction fee, US payment processing fee, and Offsite Ads rates still match the published schedule. The regulatory operating fee does not list the United States. Unknown fulfillment costs stay null.",
+      "previousVerifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-29",
+      "changes": [],
+      "findings": [
+        "The listing fee remains $0.20 USD per listing.",
+        "The transaction fee remains 6.5% of the displayed listing price plus shipping and gift wrapping. For US sellers, the transaction fee does not apply to sales tax.",
+        "Etsy Payments processing for a United States bank account remains 3% + $0.25 USD.",
+        "Offsite Ads remain 15% when the shop has made less than $10,000 USD in the prior 365 days, and 12% after the shop has made $10,000 USD or more. The fee on one attributed order does not exceed $100 USD.",
+        "The regulatory operating fee applies to listed countries and does not include the United States, so no US regulatory operating fee was added.",
+        "Etsy Plus remains an optional $10 USD monthly subscription. The modeled Standard plan keeps the monthly account fee at $0.",
+        "A one-time shop set-up fee may apply and varies by location. No fixed US set-up amount was published on the checked pages, so that cost stays unmodeled.",
+        "Seller-fulfilled shipping remains unknown and is not defaulted to 0."
+      ],
+      "sources": [
+        {
+          "label": "Etsy Fees and Payments Policy",
+          "url": "https://www.etsy.com/legal/fees"
+        },
+        {
+          "label": "Etsy fees and taxes",
+          "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+        },
+        {
+          "label": "Etsy Payments processing fees",
+          "url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+        },
+        {
+          "label": "Etsy Payments Policy",
+          "url": "https://www.etsy.com/legal/etsy-payments"
+        },
+        {
+          "label": "Etsy Offsite Ads",
+          "url": "https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work"
+        },
+        {
+          "label": "Etsy regulatory operating fee",
+          "url": "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee"
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-watches",
       "date": "2026-12-28",
       "marketplace": "all",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "datasetVersion": "2026.12.28",
-  "generatedAt": "2026-12-28T06:20:00.000Z",
+  "datasetVersion": "2026.12.29",
+  "generatedAt": "2026-12-29T06:20:00.000Z",
   "currency": "USD",
   "region": "US",
   "compliance": {
@@ -785,7 +785,7 @@
       "rightsStatus": "confirmed",
       "basis": "official_published",
       "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
-      "verifiedAt": "2026-12-28",
+      "verifiedAt": "2026-12-29",
       "feeName": "Transaction fee",
       "feeBaseIncludesShipping": true,
       "accountFeeMonthly": 0,

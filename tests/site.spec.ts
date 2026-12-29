@@ -102,7 +102,12 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   }
   await page.goto("/changelog", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: "Fee changelog" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Etsy US 2026 fee verification" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Watches category coverage across US marketplaces" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Etsy Fees and Payments Policy" })).toHaveAttribute(
+    "href",
+    "https://www.etsy.com/legal/fees",
+  );
   await expect(page.getByRole("heading", { name: "eBay US 2026 fee verification" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jewelry category coverage across US marketplaces" })).toBeVisible();
   await expect(page.getByText("Verified unchanged", { exact: true }).first()).toBeVisible();

@@ -74,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/sources">Methodology</Link>
             <Link href="/guides/jewelry-seller-fees-2026">Jewelry fees</Link>
             <Link href="/compare/amazon-vs-tiktok-shop-25">Amazon vs TikTok</Link>
+            <Link href="/compare/ebay-vs-etsy-40">eBay vs Etsy</Link>
             <Link href="/changelog">Changelog</Link>
             <a href={repo + "/blob/main/LICENSE"}>Apache 2.0</a>
             <a href="https://marketplacebeta.com">MarketplaceBeta</a>

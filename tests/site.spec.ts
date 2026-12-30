@@ -94,7 +94,7 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  for (const path of ["/sources", "/changelog", "/developers", "/guides", "/guides/jewelry-seller-fees-2026", "/compare/amazon-vs-tiktok-shop-25"]) {
+  for (const path of ["/sources", "/changelog", "/developers", "/guides", "/guides/jewelry-seller-fees-2026", "/compare/amazon-vs-tiktok-shop-25", "/compare/ebay-vs-etsy-40"]) {
     await page.setViewportSize({ width: 360, height: 844 });
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toBeVisible();
@@ -128,6 +128,16 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   await expect(page.getByText("Executive summary")).toBeVisible();
   await expect(page.getByText("Not modeled").first()).toBeVisible();
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  await page.goto("/compare/ebay-vs-etsy-40", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: /eBay US vs Etsy US Seller Fees/ })).toBeVisible();
+  await expect(page.getByText("Executive summary")).toBeVisible();
+  await expect(page.locator("table").first()).toContainText("$5.84");
+  await expect(page.locator("table").first()).toContainText("$4.25");
+  await expect(page.getByText("Not published").first()).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  const llms = await page.request.get("/llms.txt");
+  expect(llms.ok()).toBeTruthy();
+  expect(await llms.text()).toContain("/compare/ebay-vs-etsy-40");
   await page.goto("/guides/jewelry-seller-fees-2026", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1, name: /How much do marketplaces charge to sell jewelry/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jewelry fees on a $400.00 sale" })).toBeVisible();

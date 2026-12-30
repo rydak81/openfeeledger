@@ -33,6 +33,12 @@ export default function GuidesPage() {
         </h2>
         <p>Compare modeled seller fees for the same $25 item on Amazon US and TikTok Shop US.</p>
       </article>
+      <article className="panel compareBlock">
+        <h2>
+          <Link href="/compare/ebay-vs-etsy-40">eBay US vs Etsy US on a $40 item</Link>
+        </h2>
+        <p>Compare modeled seller fees for the same $40 item on eBay US and Etsy US.</p>
+      </article>
     </>
   );
 }

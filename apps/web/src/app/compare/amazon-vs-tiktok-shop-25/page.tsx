@@ -338,7 +338,8 @@ export default function CompareAmazonTikTokPage() {
         <h2>Related tools</h2>
         <p>
           Recalculate another price in the <Link href="/">interactive calculator</Link>. Jewelry fees are on
-          the <Link href="/guides/jewelry-seller-fees-2026">jewelry seller fee guide</Link>. Marketplace research
+          the <Link href="/guides/jewelry-seller-fees-2026">jewelry seller fee guide</Link>, and the{" "}
+          <Link href="/compare/ebay-vs-etsy-40">eBay vs Etsy $40 comparison</Link>. Marketplace research
           lives on{" "}
           <a className="textLink" href="https://marketplacebeta.com" target="_blank" rel="noreferrer">
             MarketplaceBeta

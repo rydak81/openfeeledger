@@ -1,7 +1,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { DATASET } from "../../fee-engine/src/dataset.ts";
-import { calculateMargin, compareMarketplaces, getFees, targetPrice } from "../../fee-engine/src/engine.ts";
+import {
+  calculateMargin,
+  compareMarketplaces,
+  getFees,
+  listSources,
+  targetPrice,
+} from "../../fee-engine/src/engine.ts";
 import { comparisonQuery, feesQuery, marginQuery, targetQuery } from "../../fee-engine/src/inputs.ts";
 import { impactQuery, analyzeRows } from "../../fee-engine/src/impact.ts";
 
@@ -79,6 +85,31 @@ export function createServer() {
       }),
     },
     (args) => result(getFees(DATASET, args)),
+  );
+  server.registerTool(
+    "list_sources",
+    {
+      title: "Verified fee sources",
+      annotations,
+      description:
+        "List each marketplace's official source URL and verified date. Optional marketplace filter. Fulfillment defaults stay null when unpublished. No account data.",
+      inputSchema: z.strictObject({ marketplace: feesQuery.shape.marketplace }),
+      outputSchema: z.object({
+        datasetVersion: z.string(),
+        currency: z.literal("USD"),
+        marketplaces: z.array(
+          z.object({
+            slug: z.string(),
+            name: z.string(),
+            sourceUrl: z.string(),
+            verifiedAt: z.string(),
+            fulfillmentFeeDefault: z.number().nullable(),
+            fulfillmentFeeState: z.enum(["unavailable", "success"]),
+          }),
+        ),
+      }),
+    },
+    (args) => result(listSources(DATASET, args)),
   );
   server.registerTool(
     "calculate_margin",

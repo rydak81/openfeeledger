@@ -140,6 +140,22 @@ export function getFees(dataset: FeeDataset, opts: { marketplace?: string; categ
   return { datasetVersion: dataset.datasetVersion, currency: dataset.currency, marketplaces };
 }
 
+export function listSources(dataset: FeeDataset, opts: { marketplace?: string } = {}) {
+  const marketplace = feesQuery.shape.marketplace.parse(opts.marketplace);
+  const marketplaces = dataset.marketplaces
+    .filter((m) => !marketplace || m.slug === marketplace)
+    .map((m) => ({
+      slug: m.slug,
+      name: m.name,
+      sourceUrl: m.sourceUrl,
+      verifiedAt: m.verifiedAt,
+      fulfillmentFeeDefault: m.fulfillmentFeeDefault,
+      fulfillmentFeeState: m.fulfillmentFeeState,
+    }));
+  if (!marketplaces.length) throw new Error("Unknown marketplace. Call list_sources without a filter.");
+  return { datasetVersion: dataset.datasetVersion, currency: dataset.currency, marketplaces };
+}
+
 function quote(
   dataset: FeeDataset,
   m: MarketplaceSchedule,

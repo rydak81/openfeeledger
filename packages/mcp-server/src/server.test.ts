@@ -7,7 +7,7 @@ import { handleMcp } from "./http.ts";
 import { sample } from "../../fee-engine/src/impact.ts";
 
 const order = { marketplace: "amazon", salePrice: 40, cogs: 10, fulfillmentCost: 5.5, adSpend: 0 };
-test("Official client negotiates stdio, pings, discovers and calls all five tools", async (t) => {
+test("Official client negotiates stdio, pings, discovers and calls all six tools", async (t) => {
   const client = new Client({ name: "integration-test", version: "1" });
   t.after(() => client.close());
   await client.connect(
@@ -21,7 +21,14 @@ test("Official client negotiates stdio, pings, discovers and calls all five tool
   const { tools } = await client.listTools();
   assert.deepEqual(
     tools.map((t) => t.name),
-    ["get_fees", "calculate_margin", "compare_marketplaces", "calculate_target_price", "analyze_fee_changes"],
+    [
+      "get_fees",
+      "list_sources",
+      "calculate_margin",
+      "compare_marketplaces",
+      "calculate_target_price",
+      "analyze_fee_changes",
+    ],
   );
   assert.ok(tools.every((tool) => tool.annotations?.readOnlyHint && tool.outputSchema));
   async function call(name: string, args: Record<string, unknown>) {
@@ -33,6 +40,14 @@ test("Official client negotiates stdio, pings, discovers and calls all five tool
     return data;
   }
   assert.equal((await call("get_fees", {})).marketplaces.length, 6);
+  const sources = await call("list_sources", {});
+  assert.equal(sources.marketplaces.length, 6);
+  const etsy = sources.marketplaces.find((m: { slug: string }) => m.slug === "etsy");
+  assert.equal(etsy.verifiedAt, "2026-12-29");
+  assert.equal(etsy.sourceUrl, "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy");
+  assert.equal(etsy.fulfillmentFeeDefault, null);
+  assert.equal((await call("list_sources", { marketplace: "amazon" })).marketplaces.length, 1);
+  assert.ok((await client.callTool({ name: "list_sources", arguments: { marketplace: "amazon-us" } })).isError);
   const margin = await call("calculate_margin", order);
   assert.equal(margin.totalMarketplaceFees, 6);
   assert.equal(margin.netProfit, 18.5);

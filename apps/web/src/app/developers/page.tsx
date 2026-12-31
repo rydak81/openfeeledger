@@ -58,6 +58,8 @@ export default function Developers() {
           </h2>
           {Object.entries({
             get_fees: "Look up dated fee schedules, category IDs and comparable keys.",
+            list_sources:
+              "List each marketplace official source URL and verified date. Unpublished fulfillment stays null.",
             calculate_margin: "Estimate one order. Check unconfirmedFields and warnings.",
             compare_marketplaces: "Compare six channels with optional per-channel costs.",
             calculate_target_price:
@@ -83,6 +85,11 @@ export default function Developers() {
             Watches comparison example: call <code>compare_marketplaces</code> with{" "}
             <code>{`{"category":"watches","salePrice":2000}`}</code>. Amazon US uses the published marginal
             watches schedule, so the referral fee is $255.00 before other costs.
+          </p>
+          <p>
+            Source lookup example: call <code>list_sources</code> with <code>{`{"marketplace":"etsy"}`}</code>.
+            The result includes the official Etsy fees URL and the verified date. An unpublished fulfillment
+            default stays null.
           </p>
           <p>
             Related tools:{" "}

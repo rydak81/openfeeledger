@@ -72,6 +72,7 @@ For Streamable HTTP, point a compatible client at `/mcp` on your deployment. It 
 | Tool | Use |
 | --- | --- |
 | `get_fees` | Look up sources, category slugs and comparable keys. Optional marketplace and category filters |
+| `list_sources` | List each marketplace's official source URL, verified date, and unpublished fulfillment default. Optional marketplace filter |
 | `calculate_margin` | Estimate one order with a marketplace, sale price and known costs |
 | `compare_marketplaces` | Compare six channels using a common category key and optional per-channel overrides |
 | `calculate_target_price` | Add `targetMarginPct` to a complete order to seek a price at or above the current one |
@@ -88,6 +89,14 @@ Jewelry uses the `jewelry` comparable key. At $400, Amazon US and Walmart US eac
 ```json
 {"category":"jewelry","salePrice":400}
 ```
+
+List citation fields without the full fee tables:
+
+```json
+{"marketplace":"etsy"}
+```
+
+Call `list_sources` with those arguments. Etsy US returns the official fees article and verified date `2026-12-29`. A missing fulfillment default stays `null`.
 
 Watches uses the `watches` comparable key. The [Amazon referral fee examples](https://sellercentral.amazon.com/help/hub/reference/external/GTG4BAWSY39Z98Z3) charge $240.00 on a $1,500.00 watch and $405.00 on a $7,000.00 watch. Compare channels with:
 

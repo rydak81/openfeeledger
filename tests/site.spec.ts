@@ -20,7 +20,7 @@ test("Calculator replays the selected plan and custom costs over Streamable HTTP
   const client = await connect(baseURL!);
   try {
     expect(await client.ping()).toEqual({});
-    expect((await client.listTools()).tools).toHaveLength(5);
+    expect((await client.listTools()).tools).toHaveLength(6);
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.locator(".stats")).toContainText("$24.78");
     await page.getByText("Channel settings", { exact: true }).click();

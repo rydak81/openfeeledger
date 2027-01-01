@@ -46,6 +46,9 @@ test("Official client negotiates stdio, pings, discovers and calls all six tools
   assert.equal(etsy.verifiedAt, "2026-12-29");
   assert.equal(etsy.sourceUrl, "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy");
   assert.equal(etsy.fulfillmentFeeDefault, null);
+  const shopify = sources.marketplaces.find((m: { slug: string }) => m.slug === "shopify");
+  assert.equal(shopify.verifiedAt, "2027-01-01");
+  assert.equal(shopify.sourceUrl, "https://www.shopify.com/pricing");
   assert.equal((await call("list_sources", { marketplace: "amazon" })).marketplaces.length, 1);
   assert.ok((await client.callTool({ name: "list_sources", arguments: { marketplace: "amazon-us" } })).isError);
   const margin = await call("calculate_margin", order);

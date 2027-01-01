@@ -21,7 +21,7 @@ test("dataset covers all 6 required US marketplaces with official source URLs an
   assert.deepEqual(slugs, ["amazon", "ebay", "etsy", "shopify", "tiktok-shop", "walmart"]);
   for (const m of dataset.marketplaces) {
     assert.match(m.sourceUrl, /^https:\/\//);
-    assert.match(m.verifiedAt, /^2026-\d{2}-\d{2}$/);
+    assert.match(m.verifiedAt, /^202[67]-\d{2}-\d{2}$/);
     assert.ok(m.categories.length > 0);
     assert.equal(m.fulfillmentFeeDefault, null);
     assert.equal(m.fulfillmentFeeState, "unavailable");

@@ -126,7 +126,7 @@ Every published rate is taken from the marketplace's own fee page and stored wit
 | TikTok Shop US | [TikTok Shop seller fee schedule](https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en) | 2026-12-28 |
 | eBay US | [eBay selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) | 2026-12-28 |
 | Etsy US | [Etsy fees and taxes](https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy) | 2026-12-29 |
-| Shopify US | [shopify.com/pricing](https://www.shopify.com/pricing) | 2026-12-18 |
+| Shopify US | [shopify.com/pricing](https://www.shopify.com/pricing) | 2027-01-01 |
 
 If a marketplace page and this dataset disagree, the marketplace page wins. Please open a fee-change issue with the official URL and the date you checked it.
 

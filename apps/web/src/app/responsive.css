@@ -269,6 +269,53 @@
     padding: 12px;
   }
 }
+/* Desktop nav does not fit between the mobile breakpoint and about 900px. */
+@media (max-width: 920px) {
+  .mast {
+    height: 61px;
+    gap: 8px;
+  }
+  .siteHeader nav {
+    display: none;
+  }
+  .siteHeader nav.navOpen {
+    position: absolute;
+    display: grid;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 5px 15px 14px;
+    gap: 3px;
+    box-shadow: 0 14px 24px #07194229;
+  }
+  .siteHeader nav a {
+    height: 46px;
+    padding: 0 13px;
+    font-size: 15px;
+    border-radius: 8px;
+    gap: 12px;
+  }
+  .siteHeader nav a[aria-current] {
+    background: #1d3567;
+  }
+  .siteHeader nav a[aria-current]:after {
+    display: none;
+  }
+  .siteHeader nav a svg {
+    display: block;
+  }
+  .toggle {
+    display: flex;
+    order: 3;
+  }
+  .navTools {
+    gap: 7px;
+  }
+  .switcher.panel {
+    right: -44px;
+  }
+}
 @media (max-width: 800px) {
   html {
     scroll-padding: 76px;

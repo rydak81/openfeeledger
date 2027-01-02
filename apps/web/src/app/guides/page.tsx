@@ -29,6 +29,14 @@ export default function GuidesPage() {
       </article>
       <article className="panel compareBlock">
         <h2>
+          <Link href="/compare/amazon-vs-tiktok-shop-25-2027">
+            Amazon vs TikTok Shop fees on a $25 item (2027)
+          </Link>
+        </h2>
+        <p>Compare Amazon US Kitchen and TikTok Shop US Kitchenware fees on a $25 item.</p>
+      </article>
+      <article className="panel compareBlock">
+        <h2>
           <Link href="/compare/amazon-vs-tiktok-shop-25">Amazon US vs TikTok Shop US on a $25 item</Link>
         </h2>
         <p>Compare modeled seller fees for the same $25 item on Amazon US and TikTok Shop US.</p>

@@ -94,7 +94,7 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  for (const path of ["/sources", "/changelog", "/developers", "/guides", "/guides/jewelry-seller-fees-2026", "/compare/amazon-vs-tiktok-shop-25", "/compare/ebay-vs-etsy-40"]) {
+  for (const path of ["/sources", "/changelog", "/developers", "/guides", "/guides/jewelry-seller-fees-2026", "/compare/amazon-vs-tiktok-shop-25", "/compare/amazon-vs-tiktok-shop-25-2027", "/compare/ebay-vs-etsy-40"]) {
     await page.setViewportSize({ width: 360, height: 844 });
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toBeVisible();
@@ -128,6 +128,16 @@ test("Mobile navigation, sample and narrow views", async ({ page }) => {
   await page.getByLabel("Product category").selectOption("jewelry");
   await expect(page.locator("button.channelRow").filter({ hasText: "Amazon" })).toContainText("$57.50");
   await expect(page.locator("button.channelRow").filter({ hasText: "Walmart" })).toContainText("$57.50");
+  await page.goto("/compare/amazon-vs-tiktok-shop-25-2027", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: /Amazon vs TikTok Shop fees on a \$25 item \(2027\)/ })).toBeVisible();
+  await expect(page.locator("table").first()).toContainText("$3.75");
+  await expect(page.locator("table").first()).toContainText("$1.50");
+  await expect(page.locator("table").first()).toContainText("n/a");
+  await expect(page.locator("table").first()).toContainText("Bundled");
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  await page.getByRole("link", { name: /Open calculator/ }).click();
+  await expect(page.getByLabel("Item price")).toHaveValue("25");
+  await expect(page.getByLabel("Product category")).toHaveValue("kitchen");
   await page.goto("/compare/amazon-vs-tiktok-shop-25", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { name: /Amazon US vs TikTok Shop US Seller Fees/ })).toBeVisible();
   await expect(page.getByText("Executive summary")).toBeVisible();

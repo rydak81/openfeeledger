@@ -1,6 +1,45 @@
 {
   "entries": [
     {
+      "id": "2027-01-01-shopify-us",
+      "date": "2027-01-01",
+      "marketplace": "shopify",
+      "marketplaceName": "Shopify US",
+      "title": "Shopify US 2027 fee verification",
+      "status": "verified-unchanged",
+      "summary": "Modeled Shopify US rates were verified unchanged against official Shopify pricing and Help Center pages. Basic, Grow, and Advanced plan prices, Shopify Payments online standard card rates, and third-party transaction fees still match the published schedule. Unknown fulfillment and external gateway costs stay null.",
+      "previousVerifiedAt": "2026-12-18",
+      "verifiedAt": "2027-01-01",
+      "changes": [],
+      "findings": [
+        "Basic remains $39 USD per month billed monthly, or $29 USD per month billed yearly.",
+        "Grow remains $105 USD per month billed monthly, or $89 USD per month billed yearly.",
+        "Advanced remains $399 USD per month billed monthly, or $359 USD per month billed yearly.",
+        "Shopify Payments US online standard card rates remain 2.9% + $0.30 on Basic, 2.7% + $0.30 on Grow, and 2.5% + $0.30 on Advanced.",
+        "Third-party transaction fees remain 2% on Basic, 1% on Grow, and 0.6% on Advanced when a third-party payment provider is used.",
+        "Shopify Payments has no separate monthly or setup fee. When Shopify Payments is the sole payment provider, Shopify does not add third-party transaction fees to orders processed by Shopify Payments.",
+        "Shopify publishes higher online premium card rates, a 1% international card surcharge, and in-person rates. The calculator models the online standard card rate for each plan.",
+        "When Shopify Payments is used alongside a third-party provider, Shopify Payments transactions can carry a 1.25% premium. That mixed-provider case is not a modeled calculator path.",
+        "A third-party payment provider's own processing charge is set by that provider, so the external gateway cost stays null until the seller supplies it.",
+        "Shopify does not publish a listing fee, per-order fee, or category referral fee for a direct storefront. Those fields stay null, and the storefront referral rate stays 0%.",
+        "Merchant or 3PL fulfillment cost remains unknown and is not defaulted to 0."
+      ],
+      "sources": [
+        {
+          "label": "Shopify pricing",
+          "url": "https://www.shopify.com/pricing"
+        },
+        {
+          "label": "Shopify plan fees and transaction fees",
+          "url": "https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/pricing-overview"
+        },
+        {
+          "label": "Shopify Payments fees",
+          "url": "https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/cost-of-shopify-payments"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-etsy-us",
       "date": "2026-12-29",
       "marketplace": "etsy",

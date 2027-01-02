@@ -44,7 +44,7 @@ export default function ChangelogPage() {
                 ))}
               </ul>
             ) : (
-              <p className="legal">No modeled 2026 rate changed in this verification.</p>
+              <p className="legal">No modeled rate changed in this verification.</p>
             )}
             <details>
               <summary>

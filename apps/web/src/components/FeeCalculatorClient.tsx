@@ -372,8 +372,12 @@ function Breakdown({
     </div>
   );
 }
-export default function FeeCalculatorClient() {
-  const [form, set] = useState(defaults());
+export default function FeeCalculatorClient({
+  initial,
+}: {
+  initial?: Partial<ReturnType<typeof defaults>>;
+}) {
+  const [form, set] = useState({ ...defaults(), ...initial });
   const [overrides, setOverrides] = useState<Overrides>({});
   const [expanded, expand] = useState("");
   const [display, setDisplay] = useState<"table" | "chart">("table");
@@ -816,7 +820,7 @@ export default function FeeCalculatorClient() {
           Fee data · {DATASET.datasetVersion}
           <ChevronRight size={14} />
         </Link>
-        <Link href="/compare/amazon-vs-tiktok-shop-25">
+        <Link href="/compare/amazon-vs-tiktok-shop-25-2027">
           <ArrowLeftRight />
           Amazon vs TikTok on $25
           <ChevronRight size={14} />

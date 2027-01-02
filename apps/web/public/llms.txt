@@ -6,6 +6,7 @@ OpenFeeLedger publishes verified US marketplace seller fees and calculates contr
 
 - Fee calculator: /
 - Amazon US vs TikTok Shop US on a $25 item: /compare/amazon-vs-tiktok-shop-25
+- Amazon vs TikTok Shop fees on a $25 item (2027): /compare/amazon-vs-tiktok-shop-25-2027
 - eBay US vs Etsy US on a $40 item: /compare/ebay-vs-etsy-40
 - Jewelry seller fees in 2026: /guides/jewelry-seller-fees-2026
 - Guides index: /guides
